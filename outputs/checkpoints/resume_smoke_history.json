@@ -1,0 +1,58 @@
+{
+  "run_name": "resume_smoke",
+  "best_epoch": 1,
+  "best_score": 0.253724,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.1254,
+      "dev_sentence_f1": 0.1889,
+      "dev_correction_f1": 0.3547,
+      "dev_detection_f1": 0.381,
+      "dev_over_correction": 0.002992,
+      "score": 0.2537
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1452,
+      "dev_sentence_f1": 0.2086,
+      "dev_correction_f1": 0.2811,
+      "dev_detection_f1": 0.297,
+      "dev_over_correction": 0.001282,
+      "score": 0.237
+    }
+  ],
+  "model_cfg": {
+    "encoder": "tiny",
+    "hidden": 256,
+    "tiny_hidden": 256,
+    "tiny_layers": 1,
+    "share_encoder": false,
+    "det_gru_layers": 1,
+    "use_pinyin": false,
+    "use_shape": false,
+    "feat_dim": 64,
+    "hard_mask": false,
+    "det_threshold": 0.5,
+    "dropout": 0.1
+  },
+  "train_cfg": {
+    "epochs": 2,
+    "batch_size": 16,
+    "lr": 0.001,
+    "head_lr_mult": 10.0,
+    "weight_decay": 0.01,
+    "lambda_det": 0.5,
+    "det_pos_weight": 8.0,
+    "max_grad_norm": 1.0,
+    "num_workers": 0,
+    "max_train": 300,
+    "max_eval": 120,
+    "device": "cuda",
+    "fp16": false,
+    "seed": 100,
+    "run_name": "resume_smoke",
+    "patience": 3,
+    "log_every": 50
+  }
+}

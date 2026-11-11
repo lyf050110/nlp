@@ -1,0 +1,94 @@
+{
+  "run_name": "main",
+  "best_epoch": 6,
+  "best_score": 0.282533,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.3524,
+      "dev_sentence_f1": 0.0163,
+      "dev_correction_f1": 0.0915,
+      "dev_detection_f1": 0.2413,
+      "dev_over_correction": 0.001848,
+      "score": 0.0455
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.8049,
+      "dev_sentence_f1": 0.0862,
+      "dev_correction_f1": 0.2189,
+      "dev_detection_f1": 0.3111,
+      "dev_over_correction": 0.003156,
+      "score": 0.1377
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5799,
+      "dev_sentence_f1": 0.127,
+      "dev_correction_f1": 0.3273,
+      "dev_detection_f1": 0.3863,
+      "dev_over_correction": 0.003652,
+      "score": 0.2053
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.419,
+      "dev_sentence_f1": 0.0891,
+      "dev_correction_f1": 0.4062,
+      "dev_detection_f1": 0.3894,
+      "dev_over_correction": 0.008025,
+      "score": 0.2119
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.3015,
+      "dev_sentence_f1": 0.1485,
+      "dev_correction_f1": 0.4115,
+      "dev_detection_f1": 0.446,
+      "dev_over_correction": 0.004734,
+      "score": 0.2513
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.2218,
+      "dev_sentence_f1": 0.179,
+      "dev_correction_f1": 0.4442,
+      "dev_detection_f1": 0.4379,
+      "dev_over_correction": 0.005094,
+      "score": 0.2825
+    }
+  ],
+  "model_cfg": {
+    "encoder": "bert",
+    "hidden": 768,
+    "tiny_hidden": 256,
+    "tiny_layers": 1,
+    "share_encoder": true,
+    "det_gru_layers": 1,
+    "use_pinyin": false,
+    "use_shape": false,
+    "feat_dim": 64,
+    "hard_mask": false,
+    "det_threshold": 0.5,
+    "dropout": 0.1
+  },
+  "train_cfg": {
+    "epochs": 6,
+    "batch_size": 24,
+    "lr": 5e-05,
+    "head_lr_mult": 20.0,
+    "weight_decay": 0.01,
+    "lambda_det": 0.5,
+    "det_pos_weight": 8.0,
+    "max_grad_norm": 1.0,
+    "num_workers": 0,
+    "max_train": -1,
+    "max_eval": -1,
+    "device": "cuda",
+    "fp16": false,
+    "seed": 100,
+    "run_name": "main",
+    "patience": 6,
+    "log_every": 50
+  }
+}

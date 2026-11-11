@@ -1,0 +1,9 @@
+# 本项目依赖（venv 已按此配置安装）
+torch>=2.2
+numpy>=1.24
+transformers>=4.40        # 仅 --encoder bert 需要
+pypinyin>=0.50
+matplotlib>=3.7
+flask>=3.0                 # 05_demo.py 默认后端
+# 可选：gradio>=4.0（05_demo.py --backend gradio）
+# 可选：huggingface_hub（备用下载路径）

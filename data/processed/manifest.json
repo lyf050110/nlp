@@ -1,0 +1,38 @@
+{
+  "seed": 100,
+  "offline_synthetic_mode": false,
+  "counts": {
+    "train": 5118,
+    "dev": 569,
+    "test14": 592,
+    "test15": 628,
+    "train_synth": 7486,
+    "oov": 285
+  },
+  "dropped_out_of_vocab": {
+    "train": 151,
+    "dev": 16,
+    "test14": 19,
+    "test15": 14,
+    "train_synth": 514,
+    "oov": 15
+  },
+  "with_errors": {
+    "train": 5091,
+    "dev": 565,
+    "test14": 485,
+    "test15": 526
+  },
+  "vocab_size": 21128,
+  "mask_id": 103,
+  "n_pinyin": 392,
+  "n_shape_groups": 573,
+  "n_confusion_pairs": 3207,
+  "cfg": {
+    "max_len": 96,
+    "clean_ratio": 0.2,
+    "dev_ratio": 0.1,
+    "synthetic_n": 8000,
+    "oov_n": 300
+  }
+}

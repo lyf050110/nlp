@@ -1,0 +1,204 @@
+{
+  "run_name": "resume_smoke",
+  "args": {
+    "run_name": "resume_smoke",
+    "encoder": "tiny",
+    "model_kind": "softmasked",
+    "epochs": 2,
+    "batch_size": 16,
+    "lr": null,
+    "max_train": 300,
+    "max_eval": 120,
+    "device": "auto",
+    "seed": 100,
+    "patience": 3,
+    "fp16": false,
+    "share_encoder": false,
+    "use_pinyin": false,
+    "use_shape": false,
+    "hard_mask": false,
+    "lambda_det": 0.5,
+    "head_lr_mult": 10.0,
+    "det_threshold": 0.5,
+    "synthetic": false,
+    "tiny_hidden": 256,
+    "resume": "tiny_main"
+  },
+  "train": {
+    "best_epoch": 1,
+    "best_score": 0.253724,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.1254,
+        "dev_sentence_f1": 0.1889,
+        "dev_correction_f1": 0.3547,
+        "dev_detection_f1": 0.381,
+        "dev_over_correction": 0.002992,
+        "score": 0.2537
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.1452,
+        "dev_sentence_f1": 0.2086,
+        "dev_correction_f1": 0.2811,
+        "dev_detection_f1": 0.297,
+        "dev_over_correction": 0.001282,
+        "score": 0.237
+      }
+    ],
+    "ckpt": "D:\\grade_3\\nlp\\final_work\\outputs\\checkpoints\\resume_smoke.pt"
+  },
+  "best_threshold": 0.5,
+  "test": {
+    "test15": {
+      "n_samples": 628,
+      "n_with_errors": 526,
+      "detection": {
+        "tp": 162,
+        "fp": 165,
+        "fn": 517,
+        "p": 0.4954,
+        "r": 0.2386,
+        "f1": 0.3221
+      },
+      "correction": {
+        "tp": 106,
+        "fp": 61,
+        "fn": 573,
+        "p": 0.6347,
+        "r": 0.1561,
+        "f1": 0.2506
+      },
+      "sentence": {
+        "tp": 75,
+        "fp": 182,
+        "fn": 451,
+        "p": 0.2918,
+        "r": 0.1426,
+        "f1": 0.1916
+      },
+      "over_correction_rate": 0.003305,
+      "by_error_type": {
+        "其它": {
+          "total": 130,
+          "correct": 1,
+          "detected": 10,
+          "detect_rate": 0.0769,
+          "correct_rate": 0.0077
+        },
+        "同音": {
+          "total": 446,
+          "correct": 71,
+          "detected": 110,
+          "detect_rate": 0.2466,
+          "correct_rate": 0.1592
+        },
+        "形近": {
+          "total": 103,
+          "correct": 34,
+          "detected": 42,
+          "detect_rate": 0.4078,
+          "correct_rate": 0.3301
+        }
+      }
+    },
+    "test14": {
+      "n_samples": 592,
+      "n_with_errors": 485,
+      "detection": {
+        "tp": 146,
+        "fp": 208,
+        "fn": 558,
+        "p": 0.4124,
+        "r": 0.2074,
+        "f1": 0.276
+      },
+      "correction": {
+        "tp": 94,
+        "fp": 86,
+        "fn": 610,
+        "p": 0.5222,
+        "r": 0.1335,
+        "f1": 0.2127
+      },
+      "sentence": {
+        "tp": 44,
+        "fp": 202,
+        "fn": 441,
+        "p": 0.1789,
+        "r": 0.0907,
+        "f1": 0.1204
+      },
+      "over_correction_rate": 0.003117,
+      "by_error_type": {
+        "形近": {
+          "total": 128,
+          "correct": 28,
+          "detected": 43,
+          "detect_rate": 0.3359,
+          "correct_rate": 0.2188
+        },
+        "同音": {
+          "total": 456,
+          "correct": 66,
+          "detected": 98,
+          "detect_rate": 0.2149,
+          "correct_rate": 0.1447
+        },
+        "其它": {
+          "total": 120,
+          "correct": 0,
+          "detected": 5,
+          "detect_rate": 0.0417,
+          "correct_rate": 0.0
+        }
+      }
+    },
+    "oov": {
+      "n_samples": 285,
+      "n_with_errors": 285,
+      "detection": {
+        "tp": 27,
+        "fp": 107,
+        "fn": 400,
+        "p": 0.2015,
+        "r": 0.0632,
+        "f1": 0.0963
+      },
+      "correction": {
+        "tp": 0,
+        "fp": 39,
+        "fn": 427,
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0
+      },
+      "sentence": {
+        "tp": 0,
+        "fp": 114,
+        "fn": 285,
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0
+      },
+      "over_correction_rate": 0.004124,
+      "by_error_type": {
+        "同音": {
+          "total": 310,
+          "correct": 0,
+          "detected": 18,
+          "detect_rate": 0.0581,
+          "correct_rate": 0.0
+        },
+        "形近": {
+          "total": 117,
+          "correct": 0,
+          "detected": 9,
+          "detect_rate": 0.0769,
+          "correct_rate": 0.0
+        }
+      }
+    }
+  }
+}

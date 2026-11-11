@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中文拼写纠错 · 期末项目</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --line: #e3e6ea; --text: #1f2328;
+    --muted: #6b7280; --accent: #2563eb; --danger: #c0392b; --danger-bg: #fdeceb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }
+  .wrap { max-width: 920px; margin: 40px auto; padding: 0 20px 60px; }
+  header h1 { font-size: 24px; margin: 0 0 6px; }
+  header p { color: var(--muted); font-size: 14px; margin: 0 0 24px; line-height: 1.7; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
+  label { font-size: 13px; font-weight: 600; display: block; margin-bottom: 10px; }
+  textarea { width: 100%; min-height: 96px; padding: 12px 14px; font-size: 15px;
+    line-height: 1.8; border: 1px solid var(--line); border-radius: 8px; resize: vertical;
+    font-family: inherit; outline: none; }
+  textarea:focus { border-color: var(--accent); }
+  .row { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+  button { cursor: pointer; border-radius: 8px; border: 1px solid var(--line);
+    padding: 9px 18px; font-size: 14px; background: #fff; color: var(--text);
+    font-family: inherit; transition: .15s; }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover { opacity: .9; color: #fff; }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .examples button { font-size: 12px; padding: 6px 11px; color: var(--muted); }
+  h2 { font-size: 15px; margin: 0 0 14px; }
+  .sentence { font-size: 19px; line-height: 2.1; letter-spacing: .5px; word-break: break-all; }
+  .sentence mark { background: var(--danger-bg); color: var(--danger);
+    padding: 2px 3px; border-radius: 4px; font-weight: 600; }
+  .empty { color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; background: #fafbfc; }
+  .batch { font-size: 13px; line-height: 1.9; color: var(--muted); white-space: pre-wrap; }
+  .meta { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .err { color: var(--danger); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Soft-Masked BERT</h1>
+  </header>
+
+  <div class="card">
+    <label for="inp">待纠错文本</label>
+    <textarea id="inp" placeholder="例如：据说过年的时侯要放鞭炮。"></textarea>
+    <div class="row">
+      <button class="primary" id="go">开始纠错</button>
+      <span class="meta" id="status"></span>
+    </div>
+    <div class="examples" id="examples"></div>
+  </div>
+
+  <div class="card">
+    <h2>纠错结果</h2>
+    <div id="result" class="empty">尚未运行。</div>
+    <div id="table"></div>
+    <div id="batch" class="batch"></div>
+  </div>
+</div>
+<script>
+const EXAMPLES = [
+  "据说过年的时侯要放鞭炮。",
+  "下个星期，我跟我朋唷打算去法国玩儿。",
+  "听了这个消息，我非常抱见。",
+  "老师提醒我们复习的时候要住意重点内容。",
+  "今天天气很好，我们一起去公园散步。",
+  "敬祝身体建慷，万事如意。"
+];
+const $ = id => document.getElementById(id);
+
+EXAMPLES.forEach(t => {
+  const b = document.createElement('button');
+  b.textContent = t.length > 14 ? t.slice(0, 14) + '…' : t;
+  b.title = t;
+  b.onclick = () => { $('inp').value = t; };
+  $('examples').appendChild(b);
+});
+
+function esc(s) {
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function run() {
+  const text = $('inp').value.trim();
+  if (!text) { $('status').textContent = '请先输入文本'; return; }
+  $('status').textContent = '运行中…';
+  $('go').disabled = true;
+  try {
+    const r = await fetch('/api/correct', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({text})
+    });
+    const data = await r.json();
+    if (data.error) throw new Error(data.error);
+    const res = data.results, first = res[0];
+    const changed = new Set(first.errors.map(e => e.pos));
+    const html = [...first.corrected].map((ch, i) =>
+      changed.has(i) ? '<mark title="' + esc(ch) + '">' + esc(ch) + '</mark>' : esc(ch)).join('');
+    $('result').className = 'sentence';
+    $('result').innerHTML = html;
+    if (first.errors.length) {
+      let t = '<table><tr><th>位置</th><th>原字</th><th>纠正</th><th>判错概率</th></tr>';
+      first.errors.forEach(e => {
+        t += '<tr><td>' + e.pos + '</td><td>' + esc(e.wrong) + '</td><td><b>' +
+             esc(e.correct) + '</b></td><td>' + (e.p_error ?? '-') + '</td></tr>';
+      });
+      $('table').innerHTML = t + '</table>';
+    } else {
+      $('table').innerHTML = '<p class="empty">模型未发现错误，保持原句不变。</p>';
+    }
+    $('batch').textContent = res.length > 1
+      ? '批量结果：\n' + res.map((x, i) => '[' + (i+1) + '] ' + x.original + '  ->  ' +
+        x.corrected + '（' + x.n_changes + ' 处）').join('\n') : '';
+    $('status').textContent = '完成，共 ' + first.n_changes + ' 处修改';
+  } catch (e) {
+    $('status').textContent = '';
+    $('result').className = 'err';
+    $('result').textContent = '出错了：' + e.message;
+  } finally {
+    $('go').disabled = false;
+  }
+}
+$('go').onclick = run;
+$('inp').addEventListener('keydown', e => {
+  if (e.ctrlKey && e.key === 'Enter') run();
+});
+</script>
+</body>
+</html>

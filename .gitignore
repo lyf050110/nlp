@@ -1,0 +1,15 @@
+# 大文件不入库：GitHub 单文件上限 100MB。
+# 预训练权重用 scripts/00_setup.py 重新下载，checkpoint 由 02_train.py 重新训练。
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.parts/
+*.part
+*.incomplete
+*.safetensors
+*.bin
+models/bert-base-chinese/model.safetensors
+models/bert-base-chinese/pytorch_model.bin
+models/bert-base-chinese/.cache/
+outputs/checkpoints/*.pt
+*.log

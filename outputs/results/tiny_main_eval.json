@@ -1,0 +1,197 @@
+{
+  "run_name": "tiny_main",
+  "checkpoint": "D:\\grade_3\\nlp\\final_work\\outputs\\checkpoints\\tiny_main.pt",
+  "epoch": 10,
+  "model_cfg": {
+    "encoder": "tiny",
+    "hidden": 256,
+    "tiny_hidden": 256,
+    "tiny_layers": 1,
+    "share_encoder": false,
+    "det_gru_layers": 1,
+    "use_pinyin": false,
+    "use_shape": false,
+    "feat_dim": 64,
+    "hard_mask": false,
+    "det_threshold": 0.5,
+    "dropout": 0.1
+  },
+  "results": {
+    "test15": {
+      "n_samples": 628,
+      "n_with_errors": 526,
+      "detection": {
+        "tp": 213,
+        "fp": 246,
+        "fn": 466,
+        "p": 0.4641,
+        "r": 0.3137,
+        "f1": 0.3743
+      },
+      "correction": {
+        "tp": 141,
+        "fp": 89,
+        "fn": 538,
+        "p": 0.613,
+        "r": 0.2077,
+        "f1": 0.3102
+      },
+      "sentence": {
+        "tp": 86,
+        "fp": 232,
+        "fn": 440,
+        "p": 0.2704,
+        "r": 0.1635,
+        "f1": 0.2038
+      },
+      "over_correction_rate": 0.004822,
+      "by_error_type": {
+        "其它": {
+          "total": 130,
+          "correct": 2,
+          "detected": 17,
+          "detect_rate": 0.1308,
+          "correct_rate": 0.0154
+        },
+        "同音": {
+          "total": 446,
+          "correct": 93,
+          "detected": 146,
+          "detect_rate": 0.3274,
+          "correct_rate": 0.2085
+        },
+        "形近": {
+          "total": 103,
+          "correct": 46,
+          "detected": 50,
+          "detect_rate": 0.4854,
+          "correct_rate": 0.4466
+        }
+      }
+    },
+    "oov": {
+      "n_samples": 292,
+      "n_with_errors": 292,
+      "detection": {
+        "tp": 39,
+        "fp": 106,
+        "fn": 392,
+        "p": 0.269,
+        "r": 0.0905,
+        "f1": 0.1354
+      },
+      "correction": {
+        "tp": 1,
+        "fp": 15,
+        "fn": 430,
+        "p": 0.0625,
+        "r": 0.0023,
+        "f1": 0.0045
+      },
+      "sentence": {
+        "tp": 0,
+        "fp": 119,
+        "fn": 292,
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0
+      },
+      "over_correction_rate": 0.001536,
+      "by_error_type": {
+        "同音": {
+          "total": 314,
+          "correct": 1,
+          "detected": 30,
+          "detect_rate": 0.0955,
+          "correct_rate": 0.0032
+        },
+        "形近": {
+          "total": 117,
+          "correct": 0,
+          "detected": 9,
+          "detect_rate": 0.0769,
+          "correct_rate": 0.0
+        }
+      }
+    }
+  },
+  "markdown_table": "| 方法 | 句级 P/R/F1 | 检测 P/R/F1 | 纠正 P/R/F1 | 过纠正率 |\n|---|---|---|---|---|\n| test15 | 0.270/0.164/**0.204** | 0.464/0.314/**0.374** | 0.613/0.208/**0.310** | 0.0048 |\n| oov | 0.000/0.000/**0.000** | 0.269/0.090/**0.135** | 0.062/0.002/**0.004** | 0.0015 |",
+  "failure_cases": [
+    {
+      "split": "test15",
+      "src": "下个星期，我跟我朋唷打算去法国玩儿。",
+      "gold": "下个星期，我跟我朋友打算去法国玩儿。",
+      "pred": "下个星期，我跟我朋唷打算去法国玩儿。",
+      "gold_errors": [
+        {
+          "pos": 9,
+          "wrong": "唷",
+          "correct": "友"
+        }
+      ],
+      "det_pos": []
+    },
+    {
+      "split": "test15",
+      "src": "对不气，最近我很忙，所以我不会去妳的。",
+      "gold": "对不起，最近我很忙，所以我不会去妳的。",
+      "pred": "对不气，最近我很忙，所以我不会去你的。",
+      "gold_errors": [
+        {
+          "pos": 2,
+          "wrong": "气",
+          "correct": "起"
+        }
+      ],
+      "det_pos": [
+        16
+      ]
+    },
+    {
+      "split": "test15",
+      "src": "真麻烦你了。希望你们好好的跳无。",
+      "gold": "真麻烦你了。希望你们好好的跳舞。",
+      "pred": "真麻烦你了。希望你们好好的跳无。",
+      "gold_errors": [
+        {
+          "pos": 14,
+          "wrong": "无",
+          "correct": "舞"
+        }
+      ],
+      "det_pos": [
+        12
+      ]
+    },
+    {
+      "split": "test15",
+      "src": "吃了早菜以后他去上课。",
+      "gold": "吃了早餐以后他去上课。",
+      "pred": "吃了早菜以后他去上课。",
+      "gold_errors": [
+        {
+          "pos": 3,
+          "wrong": "菜",
+          "correct": "餐"
+        }
+      ],
+      "det_pos": [
+        6
+      ]
+    },
+    {
+      "split": "test15",
+      "src": "坐路差不多十分钟，我们到了。",
+      "gold": "走路差不多十分钟，我们到了。",
+      "pred": "坐路差不多十分钟，我们到了。",
+      "gold_errors": [
+        {
+          "pos": 0,
+          "wrong": "坐",
+          "correct": "走"
+        }
+      ],
+      "det_pos": []
+    }
+  ]
+}

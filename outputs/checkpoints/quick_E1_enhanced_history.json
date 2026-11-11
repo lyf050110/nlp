@@ -1,0 +1,129 @@
+{
+  "run_name": "quick_E1_enhanced",
+  "best_epoch": 10,
+  "best_score": 0.29236049999999997,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.7422,
+      "dev_sentence_f1": 0.0195,
+      "dev_correction_f1": 0.0235,
+      "dev_detection_f1": 0.037,
+      "dev_over_correction": 0.000225,
+      "score": 0.021
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.7931,
+      "dev_sentence_f1": 0.103,
+      "dev_correction_f1": 0.1945,
+      "dev_detection_f1": 0.2219,
+      "dev_over_correction": 0.004599,
+      "score": 0.1373
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5399,
+      "dev_sentence_f1": 0.1243,
+      "dev_correction_f1": 0.231,
+      "dev_detection_f1": 0.2711,
+      "dev_over_correction": 0.002344,
+      "score": 0.1658
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.3581,
+      "dev_sentence_f1": 0.1251,
+      "dev_correction_f1": 0.3463,
+      "dev_detection_f1": 0.3367,
+      "dev_over_correction": 0.006357,
+      "score": 0.2104
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.2337,
+      "dev_sentence_f1": 0.1455,
+      "dev_correction_f1": 0.3492,
+      "dev_detection_f1": 0.382,
+      "dev_over_correction": 0.005951,
+      "score": 0.224
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.1473,
+      "dev_sentence_f1": 0.1721,
+      "dev_correction_f1": 0.4018,
+      "dev_detection_f1": 0.3914,
+      "dev_over_correction": 0.005365,
+      "score": 0.2613
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.0931,
+      "dev_sentence_f1": 0.1841,
+      "dev_correction_f1": 0.4044,
+      "dev_detection_f1": 0.4046,
+      "dev_over_correction": 0.00523,
+      "score": 0.2696
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.0617,
+      "dev_sentence_f1": 0.1933,
+      "dev_correction_f1": 0.3971,
+      "dev_detection_f1": 0.411,
+      "dev_over_correction": 0.00541,
+      "score": 0.2721
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0424,
+      "dev_sentence_f1": 0.1959,
+      "dev_correction_f1": 0.4073,
+      "dev_detection_f1": 0.4137,
+      "dev_over_correction": 0.00541,
+      "score": 0.2778
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.0308,
+      "dev_sentence_f1": 0.2154,
+      "dev_correction_f1": 0.414,
+      "dev_detection_f1": 0.4272,
+      "dev_over_correction": 0.004959,
+      "score": 0.2924
+    }
+  ],
+  "model_cfg": {
+    "encoder": "tiny",
+    "hidden": 256,
+    "tiny_hidden": 256,
+    "tiny_layers": 1,
+    "share_encoder": false,
+    "det_gru_layers": 1,
+    "use_pinyin": true,
+    "use_shape": true,
+    "feat_dim": 64,
+    "hard_mask": false,
+    "det_threshold": 0.5,
+    "dropout": 0.1
+  },
+  "train_cfg": {
+    "epochs": 10,
+    "batch_size": 24,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "lambda_det": 0.5,
+    "det_pos_weight": 8.0,
+    "max_grad_norm": 1.0,
+    "num_workers": 0,
+    "max_train": -1,
+    "max_eval": -1,
+    "device": "cuda",
+    "fp16": false,
+    "seed": 100,
+    "run_name": "quick_E1_enhanced",
+    "patience": 10,
+    "log_every": 120
+  }
+}

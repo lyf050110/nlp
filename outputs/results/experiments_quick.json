@@ -1,0 +1,1392 @@
+{
+  "preset": "quick",
+  "generated_at": "2026-11-11T01:59:29.883147",
+  "common": {
+    "encoder": "tiny",
+    "lr": 0.001,
+    "epochs": 10,
+    "batch_size": 24,
+    "max_train": -1,
+    "patience": 10,
+    "tiny_hidden": 256,
+    "seed": 100,
+    "max_eval": -1,
+    "log_every": 120,
+    "share_encoder": false,
+    "threshold_policy": "dev_f1_only（不做干净位置校准）"
+  },
+  "test15": {
+    "B0_rule": {
+      "n_samples": 628,
+      "n_with_errors": 526,
+      "detection": {
+        "tp": 461,
+        "fp": 1165,
+        "fn": 218,
+        "p": 0.2835,
+        "r": 0.6789,
+        "f1": 0.4
+      },
+      "correction": {
+        "tp": 328,
+        "fp": 1165,
+        "fn": 351,
+        "p": 0.2197,
+        "r": 0.4831,
+        "f1": 0.302
+      },
+      "sentence": {
+        "tp": 65,
+        "fp": 430,
+        "fn": 461,
+        "p": 0.1313,
+        "r": 0.1236,
+        "f1": 0.1273
+      },
+      "over_correction_rate": 0.063123,
+      "by_error_type": {
+        "其它": {
+          "total": 130,
+          "correct": 0,
+          "detected": 51,
+          "detect_rate": 0.3923,
+          "correct_rate": 0.0
+        },
+        "同音": {
+          "total": 446,
+          "correct": 255,
+          "detected": 327,
+          "detect_rate": 0.7332,
+          "correct_rate": 0.5717
+        },
+        "形近": {
+          "total": 103,
+          "correct": 73,
+          "detected": 83,
+          "detect_rate": 0.8058,
+          "correct_rate": 0.7087
+        }
+      }
+    },
+    "E1_B2_tagger": {
+      "n_samples": 628,
+      "n_with_errors": 526,
+      "detection": {
+        "tp": 226,
+        "fp": 188,
+        "fn": 453,
+        "p": 0.5459,
+        "r": 0.3328,
+        "f1": 0.4135
+      },
+      "correction": {
+        "tp": 183,
+        "fp": 188,
+        "fn": 496,
+        "p": 0.4933,
+        "r": 0.2695,
+        "f1": 0.3486
+      },
+      "sentence": {
+        "tp": 111,
+        "fp": 174,
+        "fn": 415,
+        "p": 0.3895,
+        "r": 0.211,
+        "f1": 0.2737
+      },
+      "over_correction_rate": 0.010186,
+      "by_error_type": {
+        "其它": {
+          "total": 130,
+          "correct": 0,
+          "detected": 18,
+          "detect_rate": 0.1385,
+          "correct_rate": 0.0
+        },
+        "同音": {
+          "total": 446,
+          "correct": 134,
+          "detected": 156,
+          "detect_rate": 0.3498,
+          "correct_rate": 0.3004
+        },
+        "形近": {
+          "total": 103,
+          "correct": 49,
+          "detected": 52,
+          "detect_rate": 0.5049,
+          "correct_rate": 0.4757
+        }
+      }
+    },
+    "E1_softmasked": {
+      "n_samples": 628,
+      "n_with_errors": 526,
+      "detection": {
+        "tp": 215,
+        "fp": 247,
+        "fn": 464,
+        "p": 0.4654,
+        "r": 0.3166,
+        "f1": 0.3769
+      },
+      "correction": {
+        "tp": 142,
+        "fp": 90,
+        "fn": 537,
+        "p": 0.6121,
+        "r": 0.2091,
+        "f1": 0.3117
+      },
+      "sentence": {
+        "tp": 87,
+        "fp": 232,
+        "fn": 439,
+        "p": 0.2727,
+        "r": 0.1654,
+        "f1": 0.2059
+      },
+      "over_correction_rate": 0.004876,
+      "by_error_type": {
+        "其它": {
+          "total": 130,
+          "correct": 2,
+          "detected": 17,
+          "detect_rate": 0.1308,
+          "correct_rate": 0.0154
+        },
+        "同音": {
+          "total": 446,
+          "correct": 94,
+          "detected": 148,
+          "detect_rate": 0.3318,
+          "correct_rate": 0.2108
+        },
+        "形近": {
+          "total": 103,
+          "correct": 46,
+          "detected": 50,
+          "detect_rate": 0.4854,
+          "correct_rate": 0.4466
+        }
+      }
+    },
+    "E1_enhanced": {
+      "n_samples": 628,
+      "n_with_errors": 526,
+      "detection": {
+        "tp": 289,
+        "fp": 352,
+        "fn": 390,
+        "p": 0.4509,
+        "r": 0.4256,
+        "f1": 0.4379
+      },
+      "correction": {
+        "tp": 185,
+        "fp": 120,
+        "fn": 494,
+        "p": 0.6066,
+        "r": 0.2725,
+        "f1": 0.376
+      },
+      "sentence": {
+        "tp": 106,
+        "fp": 309,
+        "fn": 420,
+        "p": 0.2554,
+        "r": 0.2015,
+        "f1": 0.2253
+      },
+      "over_correction_rate": 0.006502,
+      "by_error_type": {
+        "其它": {
+          "total": 130,
+          "correct": 2,
+          "detected": 25,
+          "detect_rate": 0.1923,
+          "correct_rate": 0.0154
+        },
+        "同音": {
+          "total": 446,
+          "correct": 132,
+          "detected": 207,
+          "detect_rate": 0.4641,
+          "correct_rate": 0.296
+        },
+        "形近": {
+          "total": 103,
+          "correct": 51,
+          "detected": 57,
+          "detect_rate": 0.5534,
+          "correct_rate": 0.4951
+        }
+      }
+    },
+    "E2_pinyin_only": {
+      "n_samples": 628,
+      "n_with_errors": 526,
+      "detection": {
+        "tp": 277,
+        "fp": 342,
+        "fn": 402,
+        "p": 0.4475,
+        "r": 0.408,
+        "f1": 0.4268
+      },
+      "correction": {
+        "tp": 188,
+        "fp": 99,
+        "fn": 491,
+        "p": 0.6551,
+        "r": 0.2769,
+        "f1": 0.3892
+      },
+      "sentence": {
+        "tp": 112,
+        "fp": 285,
+        "fn": 414,
+        "p": 0.2821,
+        "r": 0.2129,
+        "f1": 0.2427
+      },
+      "over_correction_rate": 0.005364,
+      "by_error_type": {
+        "其它": {
+          "total": 130,
+          "correct": 2,
+          "detected": 28,
+          "detect_rate": 0.2154,
+          "correct_rate": 0.0154
+        },
+        "同音": {
+          "total": 446,
+          "correct": 137,
+          "detected": 194,
+          "detect_rate": 0.435,
+          "correct_rate": 0.3072
+        },
+        "形近": {
+          "total": 103,
+          "correct": 49,
+          "detected": 55,
+          "detect_rate": 0.534,
+          "correct_rate": 0.4757
+        }
+      }
+    },
+    "E2_shape_only": {
+      "n_samples": 628,
+      "n_with_errors": 526,
+      "detection": {
+        "tp": 265,
+        "fp": 272,
+        "fn": 414,
+        "p": 0.4935,
+        "r": 0.3903,
+        "f1": 0.4359
+      },
+      "correction": {
+        "tp": 158,
+        "fp": 85,
+        "fn": 521,
+        "p": 0.6502,
+        "r": 0.2327,
+        "f1": 0.3427
+      },
+      "sentence": {
+        "tp": 102,
+        "fp": 272,
+        "fn": 424,
+        "p": 0.2727,
+        "r": 0.1939,
+        "f1": 0.2267
+      },
+      "over_correction_rate": 0.004606,
+      "by_error_type": {
+        "其它": {
+          "total": 130,
+          "correct": 1,
+          "detected": 26,
+          "detect_rate": 0.2,
+          "correct_rate": 0.0077
+        },
+        "同音": {
+          "total": 446,
+          "correct": 113,
+          "detected": 185,
+          "detect_rate": 0.4148,
+          "correct_rate": 0.2534
+        },
+        "形近": {
+          "total": 103,
+          "correct": 44,
+          "detected": 54,
+          "detect_rate": 0.5243,
+          "correct_rate": 0.4272
+        }
+      }
+    },
+    "E3_hard_mask": {
+      "n_samples": 628,
+      "n_with_errors": 526,
+      "detection": {
+        "tp": 307,
+        "fp": 275,
+        "fn": 372,
+        "p": 0.5275,
+        "r": 0.4521,
+        "f1": 0.4869
+      },
+      "correction": {
+        "tp": 110,
+        "fp": 257,
+        "fn": 569,
+        "p": 0.2997,
+        "r": 0.162,
+        "f1": 0.2103
+      },
+      "sentence": {
+        "tp": 77,
+        "fp": 323,
+        "fn": 449,
+        "p": 0.1925,
+        "r": 0.1464,
+        "f1": 0.1663
+      },
+      "over_correction_rate": 0.013925,
+      "by_error_type": {
+        "其它": {
+          "total": 130,
+          "correct": 4,
+          "detected": 25,
+          "detect_rate": 0.1923,
+          "correct_rate": 0.0308
+        },
+        "同音": {
+          "total": 446,
+          "correct": 71,
+          "detected": 222,
+          "detect_rate": 0.4978,
+          "correct_rate": 0.1592
+        },
+        "形近": {
+          "total": 103,
+          "correct": 35,
+          "detected": 60,
+          "detect_rate": 0.5825,
+          "correct_rate": 0.3398
+        }
+      }
+    }
+  },
+  "oov": {
+    "B0_rule": {
+      "n_samples": 292,
+      "n_with_errors": 292,
+      "detection": {
+        "tp": 417,
+        "fp": 410,
+        "fn": 14,
+        "p": 0.5042,
+        "r": 0.9675,
+        "f1": 0.663
+      },
+      "correction": {
+        "tp": 386,
+        "fp": 410,
+        "fn": 45,
+        "p": 0.4849,
+        "r": 0.8956,
+        "f1": 0.6292
+      },
+      "sentence": {
+        "tp": 97,
+        "fp": 195,
+        "fn": 195,
+        "p": 0.3322,
+        "r": 0.3322,
+        "f1": 0.3322
+      },
+      "over_correction_rate": 0.041995,
+      "by_error_type": {
+        "同音": {
+          "total": 314,
+          "correct": 290,
+          "detected": 301,
+          "detect_rate": 0.9586,
+          "correct_rate": 0.9236
+        },
+        "形近": {
+          "total": 117,
+          "correct": 96,
+          "detected": 116,
+          "detect_rate": 0.9915,
+          "correct_rate": 0.8205
+        }
+      }
+    },
+    "E1_B2_tagger": {
+      "n_samples": 292,
+      "n_with_errors": 292,
+      "detection": {
+        "tp": 82,
+        "fp": 70,
+        "fn": 349,
+        "p": 0.5395,
+        "r": 0.1903,
+        "f1": 0.2813
+      },
+      "correction": {
+        "tp": 0,
+        "fp": 70,
+        "fn": 431,
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0
+      },
+      "sentence": {
+        "tp": 0,
+        "fp": 113,
+        "fn": 292,
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0
+      },
+      "over_correction_rate": 0.00717,
+      "by_error_type": {
+        "同音": {
+          "total": 314,
+          "correct": 0,
+          "detected": 65,
+          "detect_rate": 0.207,
+          "correct_rate": 0.0
+        },
+        "形近": {
+          "total": 117,
+          "correct": 0,
+          "detected": 17,
+          "detect_rate": 0.1453,
+          "correct_rate": 0.0
+        }
+      }
+    },
+    "E1_softmasked": {
+      "n_samples": 292,
+      "n_with_errors": 292,
+      "detection": {
+        "tp": 39,
+        "fp": 107,
+        "fn": 392,
+        "p": 0.2671,
+        "r": 0.0905,
+        "f1": 0.1352
+      },
+      "correction": {
+        "tp": 1,
+        "fp": 15,
+        "fn": 430,
+        "p": 0.0625,
+        "r": 0.0023,
+        "f1": 0.0045
+      },
+      "sentence": {
+        "tp": 0,
+        "fp": 120,
+        "fn": 292,
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0
+      },
+      "over_correction_rate": 0.001536,
+      "by_error_type": {
+        "同音": {
+          "total": 314,
+          "correct": 1,
+          "detected": 30,
+          "detect_rate": 0.0955,
+          "correct_rate": 0.0032
+        },
+        "形近": {
+          "total": 117,
+          "correct": 0,
+          "detected": 9,
+          "detect_rate": 0.0769,
+          "correct_rate": 0.0
+        }
+      }
+    },
+    "E1_enhanced": {
+      "n_samples": 292,
+      "n_with_errors": 292,
+      "detection": {
+        "tp": 70,
+        "fp": 179,
+        "fn": 361,
+        "p": 0.2811,
+        "r": 0.1624,
+        "f1": 0.2059
+      },
+      "correction": {
+        "tp": 16,
+        "fp": 22,
+        "fn": 415,
+        "p": 0.4211,
+        "r": 0.0371,
+        "f1": 0.0682
+      },
+      "sentence": {
+        "tp": 5,
+        "fp": 172,
+        "fn": 287,
+        "p": 0.0282,
+        "r": 0.0171,
+        "f1": 0.0213
+      },
+      "over_correction_rate": 0.002253,
+      "by_error_type": {
+        "同音": {
+          "total": 314,
+          "correct": 16,
+          "detected": 46,
+          "detect_rate": 0.1465,
+          "correct_rate": 0.051
+        },
+        "形近": {
+          "total": 117,
+          "correct": 0,
+          "detected": 24,
+          "detect_rate": 0.2051,
+          "correct_rate": 0.0
+        }
+      }
+    },
+    "E2_pinyin_only": {
+      "n_samples": 292,
+      "n_with_errors": 292,
+      "detection": {
+        "tp": 67,
+        "fp": 166,
+        "fn": 364,
+        "p": 0.2876,
+        "r": 0.1555,
+        "f1": 0.2018
+      },
+      "correction": {
+        "tp": 22,
+        "fp": 21,
+        "fn": 409,
+        "p": 0.5116,
+        "r": 0.051,
+        "f1": 0.0928
+      },
+      "sentence": {
+        "tp": 8,
+        "fp": 171,
+        "fn": 284,
+        "p": 0.0447,
+        "r": 0.0274,
+        "f1": 0.034
+      },
+      "over_correction_rate": 0.002151,
+      "by_error_type": {
+        "同音": {
+          "total": 314,
+          "correct": 21,
+          "detected": 49,
+          "detect_rate": 0.1561,
+          "correct_rate": 0.0669
+        },
+        "形近": {
+          "total": 117,
+          "correct": 1,
+          "detected": 18,
+          "detect_rate": 0.1538,
+          "correct_rate": 0.0085
+        }
+      }
+    },
+    "E2_shape_only": {
+      "n_samples": 292,
+      "n_with_errors": 292,
+      "detection": {
+        "tp": 49,
+        "fp": 142,
+        "fn": 382,
+        "p": 0.2565,
+        "r": 0.1137,
+        "f1": 0.1576
+      },
+      "correction": {
+        "tp": 1,
+        "fp": 27,
+        "fn": 430,
+        "p": 0.0357,
+        "r": 0.0023,
+        "f1": 0.0044
+      },
+      "sentence": {
+        "tp": 0,
+        "fp": 150,
+        "fn": 292,
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0
+      },
+      "over_correction_rate": 0.002766,
+      "by_error_type": {
+        "同音": {
+          "total": 314,
+          "correct": 1,
+          "detected": 32,
+          "detect_rate": 0.1019,
+          "correct_rate": 0.0032
+        },
+        "形近": {
+          "total": 117,
+          "correct": 0,
+          "detected": 17,
+          "detect_rate": 0.1453,
+          "correct_rate": 0.0
+        }
+      }
+    },
+    "E3_hard_mask": {
+      "n_samples": 292,
+      "n_with_errors": 292,
+      "detection": {
+        "tp": 93,
+        "fp": 129,
+        "fn": 338,
+        "p": 0.4189,
+        "r": 0.2158,
+        "f1": 0.2848
+      },
+      "correction": {
+        "tp": 11,
+        "fp": 90,
+        "fn": 420,
+        "p": 0.1089,
+        "r": 0.0255,
+        "f1": 0.0414
+      },
+      "sentence": {
+        "tp": 2,
+        "fp": 183,
+        "fn": 290,
+        "p": 0.0108,
+        "r": 0.0068,
+        "f1": 0.0084
+      },
+      "over_correction_rate": 0.009218,
+      "by_error_type": {
+        "同音": {
+          "total": 314,
+          "correct": 7,
+          "detected": 73,
+          "detect_rate": 0.2325,
+          "correct_rate": 0.0223
+        },
+        "形近": {
+          "total": 117,
+          "correct": 4,
+          "detected": 20,
+          "detect_rate": 0.1709,
+          "correct_rate": 0.0342
+        }
+      }
+    }
+  },
+  "meta": {
+    "E1_B2_tagger": {
+      "train": {
+        "best_epoch": 9,
+        "best_score": 0.31885250000000004,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 3.4198,
+            "dev_sentence_f1": 0.1095,
+            "dev_correction_f1": 0.2124,
+            "dev_detection_f1": 0.3051,
+            "dev_over_correction": 0.028718,
+            "score": 0.1363
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.9018,
+            "dev_sentence_f1": 0.141,
+            "dev_correction_f1": 0.2671,
+            "dev_detection_f1": 0.3426,
+            "dev_over_correction": 0.027817,
+            "score": 0.1775
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.5249,
+            "dev_sentence_f1": 0.168,
+            "dev_correction_f1": 0.2841,
+            "dev_detection_f1": 0.368,
+            "dev_over_correction": 0.020288,
+            "score": 0.2043
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.3152,
+            "dev_sentence_f1": 0.173,
+            "dev_correction_f1": 0.3115,
+            "dev_detection_f1": 0.3914,
+            "dev_over_correction": 0.023534,
+            "score": 0.2166
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.1796,
+            "dev_sentence_f1": 0.2227,
+            "dev_correction_f1": 0.3324,
+            "dev_detection_f1": 0.4083,
+            "dev_over_correction": 0.018124,
+            "score": 0.2575
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.093,
+            "dev_sentence_f1": 0.251,
+            "dev_correction_f1": 0.3485,
+            "dev_detection_f1": 0.4114,
+            "dev_over_correction": 0.017808,
+            "score": 0.2811
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.041,
+            "dev_sentence_f1": 0.2652,
+            "dev_correction_f1": 0.3752,
+            "dev_detection_f1": 0.4401,
+            "dev_over_correction": 0.012759,
+            "score": 0.3028
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.0192,
+            "dev_sentence_f1": 0.2597,
+            "dev_correction_f1": 0.3748,
+            "dev_detection_f1": 0.4335,
+            "dev_over_correction": 0.012037,
+            "score": 0.2997
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.0109,
+            "dev_sentence_f1": 0.2848,
+            "dev_correction_f1": 0.3834,
+            "dev_detection_f1": 0.443,
+            "dev_over_correction": 0.010775,
+            "score": 0.3189
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.008,
+            "dev_sentence_f1": 0.2756,
+            "dev_correction_f1": 0.3802,
+            "dev_detection_f1": 0.4353,
+            "dev_over_correction": 0.009693,
+            "score": 0.3126
+          }
+        ],
+        "ckpt": "D:\\grade_3\\nlp\\final_work\\outputs\\checkpoints\\quick_E1_B2_tagger.pt"
+      },
+      "kind": "tagger",
+      "opts": {
+        "encoder": "tiny",
+        "lr": 0.001,
+        "epochs": 10,
+        "batch_size": 24,
+        "max_train": -1,
+        "patience": 10,
+        "tiny_hidden": 256,
+        "seed": 100,
+        "max_eval": -1,
+        "log_every": 120,
+        "share_encoder": false,
+        "model_kind": "tagger"
+      }
+    },
+    "E1_softmasked": {
+      "train": {
+        "best_epoch": 10,
+        "best_score": 0.226367,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 3.2829,
+            "dev_sentence_f1": 0.0029,
+            "dev_correction_f1": 0.0052,
+            "dev_detection_f1": 0.0522,
+            "dev_over_correction": 0.000721,
+            "score": 0.0035
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.119,
+            "dev_sentence_f1": 0.0573,
+            "dev_correction_f1": 0.0532,
+            "dev_detection_f1": 0.0671,
+            "dev_over_correction": 0.000766,
+            "score": 0.0553
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.7486,
+            "dev_sentence_f1": 0.0709,
+            "dev_correction_f1": 0.0797,
+            "dev_detection_f1": 0.1053,
+            "dev_over_correction": 0.000857,
+            "score": 0.074
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.5133,
+            "dev_sentence_f1": 0.1161,
+            "dev_correction_f1": 0.1667,
+            "dev_detection_f1": 0.199,
+            "dev_over_correction": 0.001803,
+            "score": 0.1354
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.3506,
+            "dev_sentence_f1": 0.1578,
+            "dev_correction_f1": 0.2304,
+            "dev_detection_f1": 0.2767,
+            "dev_over_correction": 0.003156,
+            "score": 0.1853
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.2378,
+            "dev_sentence_f1": 0.1567,
+            "dev_correction_f1": 0.2323,
+            "dev_detection_f1": 0.2908,
+            "dev_over_correction": 0.002119,
+            "score": 0.1859
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.1673,
+            "dev_sentence_f1": 0.1697,
+            "dev_correction_f1": 0.2967,
+            "dev_detection_f1": 0.3663,
+            "dev_over_correction": 0.003111,
+            "score": 0.2189
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.1292,
+            "dev_sentence_f1": 0.181,
+            "dev_correction_f1": 0.2863,
+            "dev_detection_f1": 0.3609,
+            "dev_over_correction": 0.002795,
+            "score": 0.2217
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.1053,
+            "dev_sentence_f1": 0.1776,
+            "dev_correction_f1": 0.2901,
+            "dev_detection_f1": 0.3623,
+            "dev_over_correction": 0.003562,
+            "score": 0.2208
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.0892,
+            "dev_sentence_f1": 0.1826,
+            "dev_correction_f1": 0.2963,
+            "dev_detection_f1": 0.3692,
+            "dev_over_correction": 0.003426,
+            "score": 0.2264
+          }
+        ],
+        "ckpt": "D:\\grade_3\\nlp\\final_work\\outputs\\checkpoints\\quick_E1_softmasked.pt"
+      },
+      "kind": "softmasked",
+      "opts": {
+        "encoder": "tiny",
+        "lr": 0.001,
+        "epochs": 10,
+        "batch_size": 24,
+        "max_train": -1,
+        "patience": 10,
+        "tiny_hidden": 256,
+        "seed": 100,
+        "max_eval": -1,
+        "log_every": 120,
+        "share_encoder": false,
+        "model_kind": "softmasked"
+      }
+    },
+    "E1_enhanced": {
+      "train": {
+        "best_epoch": 10,
+        "best_score": 0.29236049999999997,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.7422,
+            "dev_sentence_f1": 0.0195,
+            "dev_correction_f1": 0.0235,
+            "dev_detection_f1": 0.037,
+            "dev_over_correction": 0.000225,
+            "score": 0.021
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.7931,
+            "dev_sentence_f1": 0.103,
+            "dev_correction_f1": 0.1945,
+            "dev_detection_f1": 0.2219,
+            "dev_over_correction": 0.004599,
+            "score": 0.1373
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.5399,
+            "dev_sentence_f1": 0.1243,
+            "dev_correction_f1": 0.231,
+            "dev_detection_f1": 0.2711,
+            "dev_over_correction": 0.002344,
+            "score": 0.1658
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.3581,
+            "dev_sentence_f1": 0.1251,
+            "dev_correction_f1": 0.3463,
+            "dev_detection_f1": 0.3367,
+            "dev_over_correction": 0.006357,
+            "score": 0.2104
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.2337,
+            "dev_sentence_f1": 0.1455,
+            "dev_correction_f1": 0.3492,
+            "dev_detection_f1": 0.382,
+            "dev_over_correction": 0.005951,
+            "score": 0.224
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.1473,
+            "dev_sentence_f1": 0.1721,
+            "dev_correction_f1": 0.4018,
+            "dev_detection_f1": 0.3914,
+            "dev_over_correction": 0.005365,
+            "score": 0.2613
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.0931,
+            "dev_sentence_f1": 0.1841,
+            "dev_correction_f1": 0.4044,
+            "dev_detection_f1": 0.4046,
+            "dev_over_correction": 0.00523,
+            "score": 0.2696
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.0617,
+            "dev_sentence_f1": 0.1933,
+            "dev_correction_f1": 0.3971,
+            "dev_detection_f1": 0.411,
+            "dev_over_correction": 0.00541,
+            "score": 0.2721
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.0424,
+            "dev_sentence_f1": 0.1959,
+            "dev_correction_f1": 0.4073,
+            "dev_detection_f1": 0.4137,
+            "dev_over_correction": 0.00541,
+            "score": 0.2778
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.0308,
+            "dev_sentence_f1": 0.2154,
+            "dev_correction_f1": 0.414,
+            "dev_detection_f1": 0.4272,
+            "dev_over_correction": 0.004959,
+            "score": 0.2924
+          }
+        ],
+        "ckpt": "D:\\grade_3\\nlp\\final_work\\outputs\\checkpoints\\quick_E1_enhanced.pt"
+      },
+      "kind": "softmasked",
+      "opts": {
+        "encoder": "tiny",
+        "lr": 0.001,
+        "epochs": 10,
+        "batch_size": 24,
+        "max_train": -1,
+        "patience": 10,
+        "tiny_hidden": 256,
+        "seed": 100,
+        "max_eval": -1,
+        "log_every": 120,
+        "share_encoder": false,
+        "model_kind": "softmasked",
+        "use_pinyin": true,
+        "use_shape": true
+      }
+    },
+    "E2_pinyin_only": {
+      "train": {
+        "best_epoch": 10,
+        "best_score": 0.3038735,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.7445,
+            "dev_sentence_f1": 0.0163,
+            "dev_correction_f1": 0.0182,
+            "dev_detection_f1": 0.0248,
+            "dev_over_correction": 0.000541,
+            "score": 0.0168
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.7931,
+            "dev_sentence_f1": 0.0921,
+            "dev_correction_f1": 0.1766,
+            "dev_detection_f1": 0.2035,
+            "dev_over_correction": 0.003336,
+            "score": 0.1242
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.5385,
+            "dev_sentence_f1": 0.1287,
+            "dev_correction_f1": 0.24,
+            "dev_detection_f1": 0.2707,
+            "dev_over_correction": 0.002795,
+            "score": 0.1718
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.3598,
+            "dev_sentence_f1": 0.117,
+            "dev_correction_f1": 0.3537,
+            "dev_detection_f1": 0.3457,
+            "dev_over_correction": 0.005545,
+            "score": 0.2089
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.2372,
+            "dev_sentence_f1": 0.1502,
+            "dev_correction_f1": 0.332,
+            "dev_detection_f1": 0.3587,
+            "dev_over_correction": 0.004824,
+            "score": 0.2205
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.1534,
+            "dev_sentence_f1": 0.1701,
+            "dev_correction_f1": 0.3731,
+            "dev_detection_f1": 0.3715,
+            "dev_over_correction": 0.00541,
+            "score": 0.2486
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.0992,
+            "dev_sentence_f1": 0.1845,
+            "dev_correction_f1": 0.4011,
+            "dev_detection_f1": 0.4245,
+            "dev_over_correction": 0.004734,
+            "score": 0.2688
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.0691,
+            "dev_sentence_f1": 0.1926,
+            "dev_correction_f1": 0.397,
+            "dev_detection_f1": 0.4156,
+            "dev_over_correction": 0.004689,
+            "score": 0.272
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.0489,
+            "dev_sentence_f1": 0.2098,
+            "dev_correction_f1": 0.4008,
+            "dev_detection_f1": 0.4295,
+            "dev_over_correction": 0.004418,
+            "score": 0.284
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.0366,
+            "dev_sentence_f1": 0.2397,
+            "dev_correction_f1": 0.4056,
+            "dev_detection_f1": 0.4335,
+            "dev_over_correction": 0.004373,
+            "score": 0.3039
+          }
+        ],
+        "ckpt": "D:\\grade_3\\nlp\\final_work\\outputs\\checkpoints\\quick_E2_pinyin_only.pt"
+      },
+      "kind": "softmasked",
+      "opts": {
+        "encoder": "tiny",
+        "lr": 0.001,
+        "epochs": 10,
+        "batch_size": 24,
+        "max_train": -1,
+        "patience": 10,
+        "tiny_hidden": 256,
+        "seed": 100,
+        "max_eval": -1,
+        "log_every": 120,
+        "share_encoder": false,
+        "model_kind": "softmasked",
+        "use_pinyin": true
+      }
+    },
+    "E2_shape_only": {
+      "train": {
+        "best_epoch": 10,
+        "best_score": 0.27244450000000003,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.7658,
+            "dev_sentence_f1": 0.0,
+            "dev_correction_f1": 0.0,
+            "dev_detection_f1": 0.0026,
+            "dev_over_correction": 4.5e-05,
+            "score": -0.0
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8363,
+            "dev_sentence_f1": 0.0755,
+            "dev_correction_f1": 0.1099,
+            "dev_detection_f1": 0.1325,
+            "dev_over_correction": 0.001758,
+            "score": 0.0884
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.5856,
+            "dev_sentence_f1": 0.1127,
+            "dev_correction_f1": 0.1843,
+            "dev_detection_f1": 0.2233,
+            "dev_over_correction": 0.001623,
+            "score": 0.1405
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.4019,
+            "dev_sentence_f1": 0.161,
+            "dev_correction_f1": 0.3066,
+            "dev_detection_f1": 0.3392,
+            "dev_over_correction": 0.003697,
+            "score": 0.2174
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.2713,
+            "dev_sentence_f1": 0.1709,
+            "dev_correction_f1": 0.3201,
+            "dev_detection_f1": 0.3485,
+            "dev_over_correction": 0.004193,
+            "score": 0.2285
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.181,
+            "dev_sentence_f1": 0.1775,
+            "dev_correction_f1": 0.3561,
+            "dev_detection_f1": 0.3667,
+            "dev_over_correction": 0.004599,
+            "score": 0.2466
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.1191,
+            "dev_sentence_f1": 0.175,
+            "dev_correction_f1": 0.3688,
+            "dev_detection_f1": 0.3953,
+            "dev_over_correction": 0.003787,
+            "score": 0.2506
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.0854,
+            "dev_sentence_f1": 0.1858,
+            "dev_correction_f1": 0.3633,
+            "dev_detection_f1": 0.3949,
+            "dev_over_correction": 0.004283,
+            "score": 0.2547
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.0648,
+            "dev_sentence_f1": 0.2141,
+            "dev_correction_f1": 0.3612,
+            "dev_detection_f1": 0.3997,
+            "dev_over_correction": 0.004148,
+            "score": 0.2709
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.0521,
+            "dev_sentence_f1": 0.2073,
+            "dev_correction_f1": 0.3745,
+            "dev_detection_f1": 0.4112,
+            "dev_over_correction": 0.003471,
+            "score": 0.2724
+          }
+        ],
+        "ckpt": "D:\\grade_3\\nlp\\final_work\\outputs\\checkpoints\\quick_E2_shape_only.pt"
+      },
+      "kind": "softmasked",
+      "opts": {
+        "encoder": "tiny",
+        "lr": 0.001,
+        "epochs": 10,
+        "batch_size": 24,
+        "max_train": -1,
+        "patience": 10,
+        "tiny_hidden": 256,
+        "seed": 100,
+        "max_eval": -1,
+        "log_every": 120,
+        "share_encoder": false,
+        "model_kind": "softmasked",
+        "use_shape": true
+      }
+    },
+    "E3_hard_mask": {
+      "train": {
+        "best_epoch": 10,
+        "best_score": 0.1729215,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 3.8735,
+            "dev_sentence_f1": 0.0132,
+            "dev_correction_f1": 0.0481,
+            "dev_detection_f1": 0.2458,
+            "dev_over_correction": 0.033768,
+            "score": 0.0103
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.6223,
+            "dev_sentence_f1": 0.0251,
+            "dev_correction_f1": 0.0774,
+            "dev_detection_f1": 0.3362,
+            "dev_over_correction": 0.042198,
+            "score": 0.0249
+          },
+          {
+            "epoch": 3,
+            "train_loss": 1.2151,
+            "dev_sentence_f1": 0.036,
+            "dev_correction_f1": 0.1037,
+            "dev_detection_f1": 0.3767,
+            "dev_over_correction": 0.039448,
+            "score": 0.0434
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.8995,
+            "dev_sentence_f1": 0.0569,
+            "dev_correction_f1": 0.1225,
+            "dev_detection_f1": 0.3884,
+            "dev_over_correction": 0.040034,
+            "score": 0.0631
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.6538,
+            "dev_sentence_f1": 0.0617,
+            "dev_correction_f1": 0.1525,
+            "dev_detection_f1": 0.4045,
+            "dev_over_correction": 0.033272,
+            "score": 0.0814
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.4796,
+            "dev_sentence_f1": 0.105,
+            "dev_correction_f1": 0.2047,
+            "dev_detection_f1": 0.4467,
+            "dev_over_correction": 0.01907,
+            "score": 0.1353
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.355,
+            "dev_sentence_f1": 0.1002,
+            "dev_correction_f1": 0.1946,
+            "dev_detection_f1": 0.4502,
+            "dev_over_correction": 0.017538,
+            "score": 0.1292
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.2661,
+            "dev_sentence_f1": 0.1228,
+            "dev_correction_f1": 0.215,
+            "dev_detection_f1": 0.4672,
+            "dev_over_correction": 0.013255,
+            "score": 0.1531
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.2048,
+            "dev_sentence_f1": 0.1279,
+            "dev_correction_f1": 0.2194,
+            "dev_detection_f1": 0.4611,
+            "dev_over_correction": 0.012939,
+            "score": 0.158
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.1623,
+            "dev_sentence_f1": 0.146,
+            "dev_correction_f1": 0.2279,
+            "dev_detection_f1": 0.4701,
+            "dev_over_correction": 0.011677,
+            "score": 0.1729
+          }
+        ],
+        "ckpt": "D:\\grade_3\\nlp\\final_work\\outputs\\checkpoints\\quick_E3_hard_mask.pt"
+      },
+      "kind": "softmasked",
+      "opts": {
+        "encoder": "tiny",
+        "lr": 0.001,
+        "epochs": 10,
+        "batch_size": 24,
+        "max_train": -1,
+        "patience": 10,
+        "tiny_hidden": 256,
+        "seed": 100,
+        "max_eval": -1,
+        "log_every": 120,
+        "share_encoder": false,
+        "model_kind": "softmasked",
+        "hard_mask": true
+      }
+    }
+  }
+}
