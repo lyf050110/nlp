@@ -31,6 +31,9 @@ def main():
     ap.add_argument("--threshold", type=float, default=None,
                     help="不指定则使用 checkpoint 中调优过的阈值")
     ap.add_argument("--json", type=str, default=None, help="把结果写成 JSON 文件")
+    ap.add_argument("--no-rerank", dest="rerank", action="store_false",
+                    help="关闭 top-k 音形+bigram 候选重排（默认启用）")
+    ap.set_defaults(rerank=True)
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args()
 
@@ -46,15 +49,17 @@ def main():
     if a.run_name:
         ck = CKPT_DIR / f"{a.run_name}.pt"
     else:
-        # 优先当前正式模型 main_v3c.pt；否则回退到历史正式版和最新产出的 checkpoint
-        cand = [CKPT_DIR / "main_v3c.pt", CKPT_DIR / "main_v2.pt", CKPT_DIR / "main.pt"] + sorted(
+        # 优先当前正式模型 main_v4_py_v3.pt（拼音通道）；否则回退历史版本
+        cand = [CKPT_DIR / "main_v4_py_v3.pt", CKPT_DIR / "main_v3c.pt",
+                CKPT_DIR / "main_v2.pt", CKPT_DIR / "main.pt"] + sorted(
             CKPT_DIR.glob("*.pt"), key=lambda x: -x.stat().st_mtime)
         ck = next((p for p in cand if p.exists()), None)
     if ck is None or not ck.exists():
         log.error("没有可用 checkpoint，请先运行 scripts/02_train.py")
         return 2
 
-    engine = SpellCorrector(ck, device=a.device, threshold=a.threshold)
+    engine = SpellCorrector(ck, device=a.device, threshold=a.threshold,
+                            use_rerank=a.rerank)
     res = engine.correct_batch(texts)
     if not a.quiet:
         for r in res:

@@ -16,5 +16,5 @@ outputs/checkpoints/*.pt
 # Wang271K 原始与解析语料体积约 100MB，不入库；用 01b_build_wang.py 重新生成
 data/raw/wang271k.sgml
 data/processed/wang271k.jsonl
-# 报告 PDF 是 11-30 旧版，v3c 口径未重新导出；以 docx 为准
+# 报告 PDF 是旧版导出，docx 才是最新口径（已同步到 main_v4_py_v3 + 重排）；以 docx 为准
 report/中文拼写纠错_报告_修订版.pdf

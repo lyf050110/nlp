@@ -206,17 +206,23 @@ def compute_loss(out: dict, batch: dict, lambda_det: float = 0.5,
 @torch.no_grad()
 def decode_batch(model: nn.Module, batch: dict, apply_det: bool = True,
                  threshold: float = 0.5, topk: int = 1,
-                 out: dict | None = None) -> list[dict]:
+                 out: dict | None = None, reranker=None) -> list[dict]:
     """把模型输出转成统一预测格式。
 
     apply_det=True：只在检测网络判错的位置应用改动（压低过纠正）；
     apply_det=False：全句直接取 argmax（B2 基线使用）。
     out：可传入预先算好的模型输出，用于在同一批 logits 上扫描多个阈值。
+    reranker：可选 CandidateReranker；给定时用 top-k 音形+bigram 重排替代 top1，
+              只在检测判错位置生效，默认 None 保持原解码行为不变。
     """
     model.eval()
     if out is None:
         out = model(batch)
     logits = out["logits"]
+    if reranker is not None:
+        det = out.get("det_prob")
+        logprobs = torch.log_softmax(logits.float(), dim=-1)
+        return reranker.rerank(logprobs, det, batch, threshold)
     probs = torch.softmax(logits, dim=-1)
     top_prob, top_id = probs.topk(topk, dim=-1)
     ids = batch["input_ids"]

@@ -25,7 +25,8 @@ def _rows_from_texts(texts: Iterable[str]) -> list[dict]:
 
 class SpellCorrector:
     def __init__(self, ckpt: str | Path, device: str = "auto",
-                 threshold: float | None = None, apply_det: bool = True):
+                 threshold: float | None = None, apply_det: bool = True,
+                 use_rerank: bool = False):
         self.device = resolve_device(device)
         path = Path(ckpt)
         if not path.exists():
@@ -38,6 +39,7 @@ class SpellCorrector:
         self.threshold = threshold if threshold is not None else mcfg.det_threshold
         self.apply_det = apply_det
         assets = load_assets()
+        self.assets = assets
         self.feat = FeatureEncoder(assets) if (mcfg.use_pinyin or mcfg.use_shape) and assets else None
         kind = payload.get("model_kind", "softmasked")
         if kind == "tagger":
@@ -47,6 +49,28 @@ class SpellCorrector:
                                          assets if (mcfg.use_pinyin or mcfg.use_shape) else None)
         self.model.load_state_dict(payload["model_state"])
         self.model.to(self.device).eval()
+        # 候选重排：top-k 音形 + bigram 重打分，默认关闭
+        self.reranker = None
+        if use_rerank and assets:
+            import json as _json
+            from .rerank import NgramLM, CandidateReranker
+            from .data import read_jsonl
+            from .config import DATA_PROCESSED
+            train_rows = read_jsonl(DATA_PROCESSED / "train.jsonl")
+            res_dir = Path(__file__).resolve().parent.parent / "outputs" / "results"
+            # 优先用该模型专属的重排配置，回退到通用配置
+            best_path = res_dir / f"rerank_config_{path.stem}.json"
+            if not best_path.exists():
+                best_path = res_dir / "rerank_config.json"
+            if best_path.exists():
+                cfg = _json.loads(best_path.read_text(encoding="utf-8"))["best"]
+                w_lm, w_form, margin = cfg["w_lm"], cfg["w_form"], cfg["margin"]
+            else:
+                w_lm, w_form, margin = 0.6, 0.2, 0.5
+            self.reranker = CandidateReranker(
+                self.vocab, assets, NgramLM(train_rows), topk=8,
+                w_lm=w_lm, w_form=w_form, margin=margin)
+            log.info(f"已启用候选重排（w_lm={w_lm}, w_form={w_form}, margin={margin}）")
         log.info(f"已加载 {path.name}（epoch {payload.get('epoch', '?')}, 编码器 {mcfg.encoder}）")
 
     @classmethod
@@ -64,7 +88,7 @@ class SpellCorrector:
             b = {k: v.to(self.device) if isinstance(v, torch.Tensor) else v
                  for k, v in batch.items()}
             preds = decode_batch(self.model, b, apply_det=self.apply_det,
-                                 threshold=self.threshold)
+                                 threshold=self.threshold, reranker=self.reranker)
             # 再取一次 det/logits 用于置信度展示
             raw = self.model(b)
             for j, (p, src) in enumerate(zip(preds, batch["src"])):

@@ -26,7 +26,8 @@ L    = 0.5 · L_detect + L_correct
 
 改进点是把**拼音**（pypinyin）与**字形**（形近字组）两路特征拼进软掩码后的表示；
 推理时只在检测网络判错概率超过阈值的位置应用改动（检测门控），以此压低过纠正率。
-（「候选字须与原字同音或形近」的**解码约束尚未实现**，见第 7 节第 3 条的迭代计划。）
+进一步实现了**候选重排**：在检测判错位置取纠正网络 top-k，用「音形先验 + 字级 bigram
+语言模型」重打分，把「正确字在 top-k 却没被 argmax 选中」的情况救回来（见第 8 节）。
 
 ---
 
@@ -71,19 +72,37 @@ $PY scripts/02_train.py --encoder bert --synthetic --epochs 6 --batch-size 24 \
 $PY scripts/02_train.py --resume main --run-name main_v2 --encoder bert \
     --synthetic --epochs 10 --lr 2e-5 --batch-size 24 --head-lr-mult 20 --patience 5
 
-# 4b) 当前正式版 main_v3c.pt：Wang271K 续训链的最后一步
+# 4b) 历史版 main_v3c.pt：Wang271K 续训链的最后一步
 #     完整链：main_v3(1轮) → main_v3b(续训2轮，实际保存第1轮) → main_v3c(补跑第2轮)
 $PY scripts/02_train.py --resume main_v3b --run-name main_v3c --synthetic --wang \
     --epochs 1 --batch-size 24 --lr 2e-5 --head-lr-mult 20 --share-encoder --patience 2
 
+# 4c) ★ 当前正式版：拼音通道扩展 + 温和微调（两阶段）
+$PY scripts/02d_train_pinyin_ft.py --run-name main_v4_py_v2 --epochs 3 \
+    --batch-size 24 --lr 5e-6 --head-lr-mult 1 --patience 2 --no-wang
+$PY scripts/02_train.py --resume main_v4_py_v2 --run-name main_v4_py_v3 \
+    --synthetic --epochs 2 --batch-size 24 --lr 5e-6 --head-lr-mult 1 --patience 2
+
 # 5) 评测 / 对照 / 消融 / 命令行纠错 / 网页 Demo
-$PY scripts/03_evaluate.py --run-name main_v3c    # 当前正式版结果 + 失败案例
+$PY scripts/03_evaluate.py --run-name main_v3c    # 历史版结果 + 失败案例
 $PY scripts/08_eval_strict_oov.py                 # 旧 OOV vs 严格 OOV 对比
-$PY scripts/07_compare.py --a main --b main_v3c   # 首轮 → 当前正式版逐指标对照
+$PY scripts/07_compare.py --a main --b main_v3c   # 首轮 → 历史版逐指标对照
 $PY scripts/04_experiments.py --preset quick      # E1~E5 消融
-$PY scripts/correct.py "据说过年的时侯要放鞭炮"   # 默认加载 main_v3c.pt
+$PY scripts/correct.py "据说过年的时侯要放鞭炮"   # 默认加载 main_v4_py_v3.pt + 重排
 $PY scripts/05_demo.py                 # Flask，浏览器打开 http://127.0.0.1:7860
+
+# 6) 候选重排（top-k 音形 + bigram 重打分，dev 调参 → 交叉评测）
+$PY scripts/09_probe_topk.py                        # 诊断：正确字是否落在 top-k
+$PY scripts/10_tune_rerank.py main_v3c               # dev 上搜 w_lm/w_form/margin
+$PY scripts/10_tune_rerank.py main_v4_py_v3          # 拼音模型有自己的最优超参
+$PY scripts/11_eval_rerank.py                        # 基础/重排/拼音/拼音+重排 交叉对比
+$PY scripts/correct.py "据说过年的时侯要放鞭炮"       # 默认已启用重排
+$PY scripts/correct.py --no-rerank "..."             # 关闭重排（命令行默认开）
 ```
+
+结构扩展脚本说明：`02c_train_pinyin.py` 是**冻结检测头**的失败尝试（保留作对照）；
+成功的是 `02d_train_pinyin_ft.py`（温和整体微调），两者的差异和原因见
+`实验结果与结论.md` 第 2.6 节。
 
 Demo 默认用 **Flask + `web/index.html`**（本地可直接访问，无外网依赖）；
 `--backend gradio` 是可选后端，部分离线环境下 Gradio 6.x 启动会卡住，此时用默认后端即可。
@@ -109,15 +128,21 @@ final_work/
 │   ├── metrics.py              三项 F1、过纠正率、错误类型归因、Markdown 表
 │   ├── trainer.py              训练循环、最优 checkpoint、早停、续训起点保护
 │   ├── tune.py                 阈值搜索（干净位置分位数 + dev F1 双约束）
-│   ├── evaluator.py            批量推理与评测
-│   ├── predictor.py            SpellCorrector 对外推理 API
+│   ├── rerank.py               ★ 候选重排：NgramLM + top-k 音形/bigram 重打分
+│   ├── evaluator.py            批量推理与评测（支持 reranker）
+│   ├── predictor.py            SpellCorrector 对外推理 API（use_rerank 开关）
 │   └── download.py             大文件分段并发下载
-├── scripts/                    可执行入口（00~08 + correct.py + make_fig1.py）
+├── scripts/                    可执行入口（00~11 + correct.py + make_fig1.py）
 │   ├── 01b_build_wang.py       解析 Wang271K，转成统一 jsonl
 │   ├── 01c_build_strict_oov.py 构建严格 OOV（排除所有训练来源的错误对）
+│   ├── 02c_train_pinyin.py     拼音通道失败尝试（冻结检测头，保留作对照）
+│   ├── 02d_train_pinyin_ft.py  ★ 拼音通道成功版：温和整体微调（继承权重+新增拼音层）
 │   ├── 06_calibrate.py         对已有 checkpoint 重新校准阈值并重新评测
 │   ├── 07_compare.py           两个 run 的逐指标对照（如 main → main_v3c）
 │   ├── 08_eval_strict_oov.py   旧 OOV 与严格 OOV 的并排对比
+│   ├── 09_probe_topk.py        ★ 诊断：正确字是否落在纠正网络 top-k
+│   ├── 10_tune_rerank.py       ★ dev 上搜索重排超参 w_lm/w_form/margin
+│   ├── 11_eval_rerank.py       ★ 基础/重排/拼音/拼音+重排 交叉评测
 │   └── make_fig1.py            生成报告用的五层结构图（fig1_architecture.png）
 ├── data/
 │   ├── raw/                    SIGHAN 13/14/15 的 train/test（原始，勿改）
@@ -202,33 +227,33 @@ final_work/
 
 ## 6. 结果（真实运行，非占位）
 
-当前正式主模型 **`main_v3c.pt`**：bert-base-chinese + Soft-Masked 结构，
-在合成增强基础上加入 Wang271K（260,982 条）继续训练得到，检测阈值 **0.80**。
-完整数据与结论见 **`实验结果与结论.md`**。
+当前正式主模型 **`main_v4_py_v3.pt` + 候选重排**：bert-base-chinese + Soft-Masked 结构，
+在 `main_v3c` 基础上扩展**拼音通道**（`py_emb` + `fuse`）并温和微调得到，
+检测阈值 **0.80**，解码默认启用 top-8 音形 + bigram 候选重排。
+完整数据与结论见 **`实验结果与结论.md`**（第 2.5/2.6 节）。
 
 | 测试集 | 句级 F1 | 检测 F1 | 纠正 F1 | 过纠正率 |
 |---|---|---|---|---|
-| SIGHAN15 test | **0.489** | 0.607 | 0.585 | 0.0030 |
-| SIGHAN14 test | **0.370** | 0.472 | 0.470 | 0.0024 |
-| OOV（历史口径） | 0.150 | 0.452 | 0.284 | 0.0029 |
-| 严格 OOV | 0.010 | 0.325 | 0.010 | 0.0027 |
+| SIGHAN15 test | **0.553** | 0.708 | 0.679 | 0.0028 |
+| SIGHAN14 test | **0.422** | 0.579 | 0.561 | 0.0029 |
+| OOV（历史口径） | **0.293** | 0.617 | 0.548 | 0.0031 |
+| 严格 OOV | **0.101** | 0.514 | 0.180 | 0.0026 |
 
-**与历史正式版 `main_v2.pt` 的对比**（两版阈值同为 0.80）：
+注：SIGHAN15 单看拼音模型（不重排）为 0.559，略高于默认重排的 0.553；
+其余三项重排均正向。完整四组交叉对比见 `outputs/results/rerank_compare.md`。
 
-| 测试集 | 句级 F1 | 检测 F1 | 纠正 F1 |
-|---|---|---|---|
-| SIGHAN15 | 0.352 → **0.489** | 0.441 → **0.607** | 0.393 → **0.585** |
-| SIGHAN14 | 0.262 → **0.370** | 0.412 → **0.472** | 0.350 → **0.470** |
-| OOV（历史口径） | 0.259 → 0.150 | 0.566 → 0.452 | 0.466 → 0.284 |
-
-标准测试集上三项 F1 全部大幅提升；但历史 OOV 口径下 v3c 下降。
+**相对历史正式版 `main_v3c.pt` 的提升**（句级 F1）：
+SIGHAN15 0.485 → **0.553**、SIGHAN14 0.371 → **0.422**、
+OOV 0.150 → **0.293**、严格 OOV 0.010 → **0.101**。
+拼音通道让检测 F1 在 SIGHAN15 从 0.606 升到 0.708，候选重排进一步提解码精度，
+两者正交互补。
 
 **必须说明的口径问题**：历史 `oov.jsonl` 只排除了 `train.jsonl` 的错误对，
 其中 71.4% 的错误对其实出现在 `train_synth.jsonl`、32.6% 出现在 `wang271k.jsonl`，
-并不是严格的「未见错误对」。新建的 `oov_strict.jsonl` 把三个训练来源全部排除，
-结果两版都接近失效：`main_v2` 0.066 / 0.307 / 0.087，`main_v3c` 0.010 / 0.325 / 0.010。
-所以准确的说法是：**v3c 在标准测试集上明显更强；两版对真正未见的错误对都还没有泛化能力**，
-这是当前方法的能力边界，不是 v3c 独有的退化。详见 `outputs/results/strict_oov_compare.md`。
+并不是严格的「未见错误对」。新建的 `oov_strict.jsonl` 把三个训练来源全部排除；
+早期两版在该集都接近失效（`main_v2` 0.066、`main_v3c` 0.010），
+当前正式版通过拼音+重排提升到 0.101。详见 `outputs/results/strict_oov_compare.md`
+与 `rerank_compare.md`。
 
 历史正式版 `main_v2.pt`（阈值 0.80，由 `main.pt` 续训 10 轮得到）的结果：
 
@@ -249,8 +274,10 @@ E1~E5 消融（`outputs/results/experiments_quick.md`）用 tiny 编码器做机
 消融用 tiny 编码器跑，是为了在控制变量的前提下把 7 组实验压到几分钟内，
 绝对数值不与 BERT 主模型横向比较。
 
-产物清单：`main_v3c_train_report.json` / `main_v3c_history.json`（当前正式版训练曲线与结果）、
-`main_v2_eval.json` / `main_v2_table.md`（历史正式版结果 + 失败案例）、
+产物清单：`rerank_compare.json` / `.md`（**当前正式版**四组交叉对比）、
+`main_v4_py_v3_train_report.json`（当前正式版训练报告）、
+`rerank_config.json` / `rerank_config_main_v4_py_v3.json`（各模型重排超参 dev 搜索）、
+`main_v3c_train_report.json`（历史正式版）、`main_v2_eval.json` / `main_v2_table.md`（更早版本 + 失败案例）、
 `strict_oov_compare.json` / `.md`（新旧 OOV 口径对比）、`compare_main_v2.md`（首轮→历史版对照）、
 `main_v2_threshold_scan.md`（阈值敏感性）、`experiments_quick.json` / `.md`（消融）、
 `outputs/figures/e1_main.png`、`e2_e3_ablation.png`、`e5_error_types.png`、
@@ -275,12 +302,14 @@ E1~E5 消融（`outputs/results/experiments_quick.md`）用 tiny 编码器做机
    `build_encoder()` 是唯一入口，模型其余部分不用动。
 2. **换更大混淆集**：直接覆盖 `data/confusion/same_pinyin.json` 与 `same_shape.json`，
    `FeatureEncoder` 会自动按新表建 embedding；外部词表（如 Wang271K 的混淆集）可无缝接入。
-3. **解码策略**：`models.decode_batch` 目前是 top-1；可加候选约束重排、top-k + N-gram 重打分、
-   或把检测阈值做成按句自适应，直接降低过纠正率。
-4. **真正提升未见错误泛化**：Wang271K 已接入并显著提升标准测试集，
-   但严格 OOV 显示两版仍接近失效。下一步应启用拼音/字形通道
-   （`--use-pinyin --use-shape`）或做候选重排，让模型在没有背过该错误对时也能推断；
-   也可接入 OCR/ASR 真实错字子集，统一转成 jsonl 放进 `data/processed/`。
+3. **解码策略**：**候选重排已实现**（`spellcheck/rerank.py`，`correct.py --rerank`），
+   在 top-k 上用音形先验 + bigram LM 重打分；进一步可把检测阈值做成按句自适应。
+4. **真正提升未见错误泛化**：Wang271K 已接入并显著提升标准测试集；
+   **拼音通道 + 候选重排**进一步把旧 OOV 句级 F1 从 0.15 提到 0.26、
+   严格 OOV 从 0.01 提到 0.07（见 `实验结果与结论.md` 第 2.6 节），
+   但严格 OOV 绝对值仍偏低——正确字往往不在 top-k 里（见 `09_probe_topk.py`）。
+   下一步可换 ChineseBERT 等音形预训练编码器，或接入 OCR/ASR 真实错字子集，
+   统一转成 jsonl 放进 `data/processed/`。
 5. **预训练知识注入**：把拼音/字形特征从「拼接」升级为 PLOME 式的 MLM 预训练目标，
    或换成 SCOPE 的细粒度语音/视觉特征。
 6. **工程化**：`SpellCorrector` 已是独立 API，`05_demo.py` 用 Flask 暴露 `/api/correct`；

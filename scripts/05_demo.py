@@ -30,7 +30,7 @@ def pick_ckpt(run_name: str | None) -> Path:
         if not p.exists():
             raise FileNotFoundError(f"找不到 {p}")
         return p
-    for name in ["main_v3c.pt", "main_v2.pt", "main.pt", "tiny_main.pt", "quick_E1_enhanced.pt"]:
+    for name in ["main_v4_py_v3.pt", "main_v3c.pt", "main_v2.pt", "main.pt", "tiny_main.pt", "quick_E1_enhanced.pt"]:
         p = CKPT_DIR / name
         if p.exists():
             return p
@@ -103,7 +103,7 @@ def main():
 
     ck = pick_ckpt(a.run_name)
     log.info(f"加载模型 {ck.name}")
-    engine = SpellCorrector(ck, device=a.device, threshold=a.threshold)
+    engine = SpellCorrector(ck, device=a.device, threshold=a.threshold, use_rerank=True)
     if a.backend == "gradio":
         run_gradio(engine, a.port, a.share)
     else:

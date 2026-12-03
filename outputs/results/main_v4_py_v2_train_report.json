@@ -1,0 +1,247 @@
+{
+  "run_name": "main_v4_py_v2",
+  "src": "main_v3c",
+  "args": {
+    "src": "main_v3c",
+    "run_name": "main_v4_py_v2",
+    "epochs": 3,
+    "batch_size": 24,
+    "lr": 5e-06,
+    "head_lr_mult": 1.0,
+    "patience": 2,
+    "wang": false,
+    "synthetic": true,
+    "max_train": -1
+  },
+  "train": {
+    "best_epoch": 3,
+    "best_score": 0.39633850000000004,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.3589,
+        "dev_sentence_f1": 0.3272,
+        "dev_correction_f1": 0.3876,
+        "dev_detection_f1": 0.4368,
+        "dev_over_correction": 0.001353,
+        "score": 0.3507
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.3118,
+        "dev_sentence_f1": 0.3455,
+        "dev_correction_f1": 0.4234,
+        "dev_detection_f1": 0.4726,
+        "dev_over_correction": 0.001353,
+        "score": 0.376
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.2823,
+        "dev_sentence_f1": 0.361,
+        "dev_correction_f1": 0.4516,
+        "dev_detection_f1": 0.5059,
+        "dev_over_correction": 0.001803,
+        "score": 0.3963
+      }
+    ],
+    "ckpt": "D:\\grade_3\\nlp\\final_work\\outputs\\checkpoints\\main_v4_py_v2.pt"
+  },
+  "best_threshold": 0.8,
+  "test": {
+    "test15": {
+      "n_samples": 628,
+      "n_with_errors": 526,
+      "detection": {
+        "tp": 380,
+        "fp": 80,
+        "fn": 299,
+        "p": 0.8261,
+        "r": 0.5596,
+        "f1": 0.6673
+      },
+      "correction": {
+        "tp": 347,
+        "fp": 47,
+        "fn": 332,
+        "p": 0.8807,
+        "r": 0.511,
+        "f1": 0.6468
+      },
+      "sentence": {
+        "tp": 246,
+        "fp": 134,
+        "fn": 280,
+        "p": 0.6474,
+        "r": 0.4677,
+        "f1": 0.543
+      },
+      "over_correction_rate": 0.002547,
+      "by_error_type": {
+        "其它": {
+          "total": 130,
+          "correct": 62,
+          "detected": 70,
+          "detect_rate": 0.5385,
+          "correct_rate": 0.4769
+        },
+        "同音": {
+          "total": 446,
+          "correct": 228,
+          "detected": 249,
+          "detect_rate": 0.5583,
+          "correct_rate": 0.5112
+        },
+        "形近": {
+          "total": 103,
+          "correct": 57,
+          "detected": 61,
+          "detect_rate": 0.5922,
+          "correct_rate": 0.5534
+        }
+      }
+    },
+    "test14": {
+      "n_samples": 592,
+      "n_with_errors": 485,
+      "detection": {
+        "tp": 292,
+        "fp": 102,
+        "fn": 412,
+        "p": 0.7411,
+        "r": 0.4148,
+        "f1": 0.5319
+      },
+      "correction": {
+        "tp": 275,
+        "fp": 70,
+        "fn": 429,
+        "p": 0.7971,
+        "r": 0.3906,
+        "f1": 0.5243
+      },
+      "sentence": {
+        "tp": 160,
+        "fp": 146,
+        "fn": 325,
+        "p": 0.5229,
+        "r": 0.3299,
+        "f1": 0.4046
+      },
+      "over_correction_rate": 0.002537,
+      "by_error_type": {
+        "形近": {
+          "total": 128,
+          "correct": 59,
+          "detected": 60,
+          "detect_rate": 0.4688,
+          "correct_rate": 0.4609
+        },
+        "同音": {
+          "total": 456,
+          "correct": 181,
+          "detected": 194,
+          "detect_rate": 0.4254,
+          "correct_rate": 0.3969
+        },
+        "其它": {
+          "total": 120,
+          "correct": 35,
+          "detected": 38,
+          "detect_rate": 0.3167,
+          "correct_rate": 0.2917
+        }
+      }
+    },
+    "oov": {
+      "n_samples": 285,
+      "n_with_errors": 285,
+      "detection": {
+        "tp": 172,
+        "fp": 47,
+        "fn": 255,
+        "p": 0.7854,
+        "r": 0.4028,
+        "f1": 0.5325
+      },
+      "correction": {
+        "tp": 122,
+        "fp": 29,
+        "fn": 305,
+        "p": 0.8079,
+        "r": 0.2857,
+        "f1": 0.4221
+      },
+      "sentence": {
+        "tp": 52,
+        "fp": 126,
+        "fn": 233,
+        "p": 0.2921,
+        "r": 0.1825,
+        "f1": 0.2246
+      },
+      "over_correction_rate": 0.003067,
+      "by_error_type": {
+        "同音": {
+          "total": 310,
+          "correct": 103,
+          "detected": 139,
+          "detect_rate": 0.4484,
+          "correct_rate": 0.3323
+        },
+        "形近": {
+          "total": 117,
+          "correct": 19,
+          "detected": 33,
+          "detect_rate": 0.2821,
+          "correct_rate": 0.1624
+        }
+      }
+    },
+    "oov_strict": {
+      "n_samples": 300,
+      "n_with_errors": 300,
+      "detection": {
+        "tp": 105,
+        "fp": 39,
+        "fn": 274,
+        "p": 0.7292,
+        "r": 0.277,
+        "f1": 0.4015
+      },
+      "correction": {
+        "tp": 9,
+        "fp": 21,
+        "fn": 370,
+        "p": 0.3,
+        "r": 0.0237,
+        "f1": 0.044
+      },
+      "sentence": {
+        "tp": 7,
+        "fp": 131,
+        "fn": 293,
+        "p": 0.0507,
+        "r": 0.0233,
+        "f1": 0.032
+      },
+      "over_correction_rate": 0.002172,
+      "by_error_type": {
+        "同音": {
+          "total": 328,
+          "correct": 8,
+          "detected": 91,
+          "detect_rate": 0.2774,
+          "correct_rate": 0.0244
+        },
+        "形近": {
+          "total": 51,
+          "correct": 1,
+          "detected": 14,
+          "detect_rate": 0.2745,
+          "correct_rate": 0.0196
+        }
+      }
+    }
+  }
+}
