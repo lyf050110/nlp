@@ -29,7 +29,7 @@ DEFAULT_CANDIDATES = [0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50,
 def tune_threshold(model, rows: list[dict], vocab, feat, assets, device: str,
                    batch_size: int = 16, apply_det: bool = True,
                    candidates=None, max_rows: int = -1,
-                   clean_calibrate: bool = True) -> tuple[float, dict]:
+                   clean_calibrate: bool = True, cb_py=None) -> tuple[float, dict]:
     """返回 (最优阈值, 该阈值下的完整评测结果)。
 
     clean_calibrate=False 时退回「只按 dev F1 选阈值」的旧口径，
@@ -37,8 +37,11 @@ def tune_threshold(model, rows: list[dict], vocab, feat, assets, device: str,
     """
     if not apply_det or not rows:
         return 0.5, {}
+    if cb_py is None and getattr(getattr(model, "mcfg", None), "encoder", "") == "chinese_bert":
+        from .chinese_bert import maybe_cb_py
+        cb_py = maybe_cb_py(model.mcfg)
     rows = rows[:max_rows] if max_rows > 0 else rows
-    dl = DataLoader(SpellDataset(rows, vocab, feat), batch_size=batch_size,
+    dl = DataLoader(SpellDataset(rows, vocab, feat, cb_py=cb_py), batch_size=batch_size,
                     shuffle=False, collate_fn=collate)
     model.eval()
     cached = []

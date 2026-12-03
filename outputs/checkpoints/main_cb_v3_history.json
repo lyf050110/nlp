@@ -1,0 +1,77 @@
+{
+  "run_name": "main_cb_v3",
+  "best_epoch": 4,
+  "best_score": 0.089642,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.642,
+      "dev_sentence_f1": 0.0358,
+      "dev_correction_f1": 0.1388,
+      "dev_detection_f1": 0.3098,
+      "dev_over_correction": 0.007799,
+      "score": 0.0731
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.4243,
+      "dev_sentence_f1": 0.0413,
+      "dev_correction_f1": 0.1583,
+      "dev_detection_f1": 0.333,
+      "dev_over_correction": 0.007529,
+      "score": 0.0843
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.2781,
+      "dev_sentence_f1": 0.0387,
+      "dev_correction_f1": 0.1695,
+      "dev_detection_f1": 0.3311,
+      "dev_over_correction": 0.00798,
+      "score": 0.087
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.1886,
+      "dev_sentence_f1": 0.0365,
+      "dev_correction_f1": 0.1804,
+      "dev_detection_f1": 0.3323,
+      "dev_over_correction": 0.008836,
+      "score": 0.0896
+    }
+  ],
+  "model_cfg": {
+    "encoder": "chinese_bert",
+    "hidden": 768,
+    "tiny_hidden": 256,
+    "tiny_layers": 1,
+    "share_encoder": true,
+    "det_gru_layers": 1,
+    "use_pinyin": true,
+    "use_shape": false,
+    "feat_dim": 64,
+    "hard_mask": false,
+    "det_threshold": 0.5,
+    "dropout": 0.1,
+    "tie_output_emb": false
+  },
+  "train_cfg": {
+    "epochs": 4,
+    "batch_size": 16,
+    "lr": 6e-06,
+    "head_lr_mult": 5.0,
+    "weight_decay": 0.01,
+    "lambda_det": 0.5,
+    "det_pos_weight": 8.0,
+    "max_grad_norm": 1.0,
+    "num_workers": 0,
+    "max_train": -1,
+    "max_eval": -1,
+    "device": "cuda",
+    "fp16": false,
+    "seed": 100,
+    "run_name": "main_cb_v3",
+    "patience": 2,
+    "log_every": 200
+  }
+}

@@ -49,9 +49,9 @@ def main():
     if a.run_name:
         ck = CKPT_DIR / f"{a.run_name}.pt"
     else:
-        # 优先当前正式模型 main_v4_py_v3.pt（拼音通道）；否则回退历史版本
-        cand = [CKPT_DIR / "main_v4_py_v3.pt", CKPT_DIR / "main_v3c.pt",
-                CKPT_DIR / "main_v2.pt", CKPT_DIR / "main.pt"] + sorted(
+        # 优先当前正式模型 main_cb_v4.pt（ChineseBERT+拼音+重排）；否则回退历史版本
+        cand = [CKPT_DIR / "main_cb_v4.pt", CKPT_DIR / "main_v4_py_v3.pt",
+                CKPT_DIR / "main_v3c.pt", CKPT_DIR / "main_v2.pt", CKPT_DIR / "main.pt"] + sorted(
             CKPT_DIR.glob("*.pt"), key=lambda x: -x.stat().st_mtime)
         ck = next((p for p in cand if p.exists()), None)
     if ck is None or not ck.exists():

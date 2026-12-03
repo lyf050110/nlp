@@ -15,6 +15,7 @@ DATA_RAW = ROOT / "data" / "raw"
 DATA_PROCESSED = ROOT / "data" / "processed"
 DATA_CONFUSION = ROOT / "data" / "confusion"
 MODEL_DIR = ROOT / "models" / "bert-base-chinese"
+CHINESE_BERT_DIR = ROOT / "models" / "chinese-bert-base"
 CKPT_DIR = ROOT / "outputs" / "checkpoints"
 RESULT_DIR = ROOT / "outputs" / "results"
 FIGURE_DIR = ROOT / "outputs" / "figures"
@@ -57,7 +58,7 @@ class DataConfig:
 @dataclass
 class ModelConfig:
     """模型结构参数。"""
-    encoder: str = "bert"            # bert | tiny
+    encoder: str = "bert"            # bert | tiny | chinese_bert
     hidden: int = 768                # bert-base 的 hidden；tiny 会覆盖
     tiny_hidden: int = 256
     tiny_layers: int = 1
@@ -69,6 +70,10 @@ class ModelConfig:
     hard_mask: bool = False          # E3：软掩码 -> 硬掩码
     det_threshold: float = 0.5       # 硬掩码与推理时的判错阈值
     dropout: float = 0.1
+    tie_output_emb: bool = True      # 输出头是否绑定输入 embedding。
+                                     # 标准 BERT 有效（MLM 权重共享）；ChineseBERT 的 word
+                                     # embedding 只是三路输入之一，与其 fusion 输出空间不对齐，
+                                     # 故 ChineseBERT 应设 False 用独立输出头。
 
 
 @dataclass

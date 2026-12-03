@@ -83,6 +83,15 @@ def build_encoder(mcfg: ModelConfig, vocab_size: int) -> nn.Module:
                 f"或改用 --encoder tiny（无需下载权重）")
         enc = BertEncoder(MODEL_DIR)
         mcfg.hidden = enc.out_dim
+    elif mcfg.encoder == "chinese_bert":
+        from .chinese_bert import ChineseBertEncoder
+        from .config import CHINESE_BERT_DIR
+        if not (CHINESE_BERT_DIR / "pytorch_model.bin").exists():
+            raise FileNotFoundError(
+                f"未找到 ChineseBERT 权重：{CHINESE_BERT_DIR}。"
+                f"请先运行 `python scripts/00b_setup_chinesebert.py`")
+        enc = ChineseBertEncoder(CHINESE_BERT_DIR)
+        mcfg.hidden = enc.out_dim
     elif mcfg.encoder == "tiny":
         enc = TinyEncoder(vocab_size, mcfg.tiny_hidden, mcfg.tiny_layers)
         mcfg.hidden = enc.out_dim
@@ -102,6 +111,7 @@ class SoftMaskedSpell(nn.Module):
         self.det_enc = build_encoder(mcfg, len(vocab))
         self.cor_enc = self.det_enc if mcfg.share_encoder else build_encoder(mcfg, len(vocab))
         H = mcfg.hidden
+        self.is_chinese_bert = mcfg.encoder == "chinese_bert"
 
         self.det_gru = nn.GRU(H, H // 2, num_layers=mcfg.det_gru_layers,
                               batch_first=True, bidirectional=True)
@@ -121,17 +131,28 @@ class SoftMaskedSpell(nn.Module):
             fused += mcfg.feat_dim
         self.fuse = nn.Linear(fused, H) if fused != H else nn.Identity()
 
-        # 输出层与输入 embedding 绑定（与 BERT 的 MLM head 一致）：
-        # 分数 = 上下文表示与候选字向量的相似度，比随机初始化的 21128 维分类头收敛快得多
+        # 输出层：标准 BERT 绑定输入 embedding（与 MLM head 一致，收敛快）；
+        # ChineseBERT 的 word embedding 只是 word/pinyin/glyph 三路输入之一，与其 fusion
+        # 后的隐状态空间不对齐，绑定会显著拖慢收敛，故用独立输出头并从 embedding 初始化。
         self.cor_clf = nn.Linear(H, len(vocab), bias=False)
-        self.cor_clf.weight = self.det_enc.embedding_weight()
+        if getattr(mcfg, "tie_output_emb", True):
+            self.cor_clf.weight = self.det_enc.embedding_weight()
+        else:
+            with torch.no_grad():
+                self.cor_clf.weight.copy_(self.det_enc.embedding_weight())
 
     def forward(self, batch: dict) -> dict:
         ids = batch["input_ids"]
         attn = batch["attention_mask"].float()
 
+        # ChineseBERT 的拼音 id（[B,L,8]），由 Dataset 提供；旧编码器忽略该字段
+        py_ids = batch.get("cb_pinyin_ids")
+
         # (1) 检测网络
-        h_det = self.det_enc(input_ids=ids, attention_mask=attn)
+        if self.is_chinese_bert:
+            h_det = self.det_enc(input_ids=ids, attention_mask=attn, pinyin_ids=py_ids)
+        else:
+            h_det = self.det_enc(input_ids=ids, attention_mask=attn)
         g, _ = self.det_gru(h_det)
         p = torch.sigmoid(self.det_clf(g)).squeeze(-1) * attn     # [B, L]
 
@@ -151,7 +172,12 @@ class SoftMaskedSpell(nn.Module):
             e_soft = self.fuse(torch.cat([e_soft, *extras], dim=-1))
 
         # (4) 纠正网络
-        h_cor = self.cor_enc(inputs_embeds=e_soft, attention_mask=attn)
+        if self.is_chinese_bert:
+            # 软掩码替换 word 部分；pinyin/glyph 仍用原输入（音形先验来自原字）
+            h_cor = self.cor_enc(input_ids=ids, pinyin_ids=py_ids,
+                                 inputs_embeds=e_soft, attention_mask=attn)
+        else:
+            h_cor = self.cor_enc(inputs_embeds=e_soft, attention_mask=attn)
         logits = self.cor_clf(h_cor)
         return {"det_prob": p, "logits": logits}
 
@@ -165,10 +191,16 @@ class DirectTagger(nn.Module):
         self.enc = build_encoder(mcfg, len(vocab))
         self.clf = nn.Linear(mcfg.hidden, len(vocab), bias=False)
         self.clf.weight = self.enc.embedding_weight()  # 与主模型同等条件，保证对比公平
+        self.is_chinese_bert = mcfg.encoder == "chinese_bert"
 
     def forward(self, batch: dict) -> dict:
-        h = self.enc(input_ids=batch["input_ids"],
-                     attention_mask=batch["attention_mask"].float())
+        if self.is_chinese_bert:
+            h = self.enc(input_ids=batch["input_ids"],
+                         pinyin_ids=batch.get("cb_pinyin_ids"),
+                         attention_mask=batch["attention_mask"].float())
+        else:
+            h = self.enc(input_ids=batch["input_ids"],
+                         attention_mask=batch["attention_mask"].float())
         return {"logits": self.clf(h)}
 
 

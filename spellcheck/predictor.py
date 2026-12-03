@@ -32,7 +32,8 @@ class SpellCorrector:
         if not path.exists():
             raise FileNotFoundError(f"找不到 checkpoint: {path}")
         payload = torch.load(path, map_location="cpu", weights_only=False)
-        self.vocab = CharVocab(payload["vocab_itos"])
+        from .chinese_bert import load_vocab
+        self.vocab = load_vocab(payload)
         mcfg = ModelConfig(**payload["model_cfg"])
         self.mcfg = mcfg
         # 未显式指定时沿用 checkpoint 里调优过的阈值
@@ -41,6 +42,8 @@ class SpellCorrector:
         assets = load_assets()
         self.assets = assets
         self.feat = FeatureEncoder(assets) if (mcfg.use_pinyin or mcfg.use_shape) and assets else None
+        from .chinese_bert import maybe_cb_py
+        self.cb_py = maybe_cb_py(mcfg)
         kind = payload.get("model_kind", "softmasked")
         if kind == "tagger":
             self.model = DirectTagger(self.vocab, mcfg)
@@ -81,7 +84,7 @@ class SpellCorrector:
     def correct_batch(self, texts: list[str], batch_size: int = 16) -> list[dict]:
         from torch.utils.data import DataLoader
         rows = _rows_from_texts(texts)
-        dl = DataLoader(SpellDataset(rows, self.vocab, self.feat),
+        dl = DataLoader(SpellDataset(rows, self.vocab, self.feat, cb_py=self.cb_py),
                         batch_size=batch_size, shuffle=False, collate_fn=collate)
         out = []
         for batch in dl:

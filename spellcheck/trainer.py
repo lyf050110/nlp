@@ -55,8 +55,10 @@ def train(model, train_rows, dev_rows, vocab, feat, assets,
     model.to(device)
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    from .chinese_bert import maybe_cb_py
+    cb_py = maybe_cb_py(mcfg)
     tr = train_rows[: tcfg.max_train] if tcfg.max_train > 0 else train_rows
-    dl = DataLoader(SpellDataset(tr, vocab, feat), batch_size=tcfg.batch_size,
+    dl = DataLoader(SpellDataset(tr, vocab, feat, cb_py=cb_py), batch_size=tcfg.batch_size,
                     shuffle=True, num_workers=tcfg.num_workers, collate_fn=collate)
     opt = _make_optimizer(model, tcfg, is_bert=(mcfg.encoder == "bert"))
     scaler = torch.amp.GradScaler("cuda", enabled=tcfg.fp16 and device.startswith("cuda"))

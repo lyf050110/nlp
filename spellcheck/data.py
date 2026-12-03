@@ -141,11 +141,14 @@ def make_synthetic(clean_sents: list[str], n: int, assets: dict,
 # ---------------------------------------------------------------- Dataset
 class SpellDataset(Dataset):
     def __init__(self, rows: list[dict], vocab: CharVocab,
-                 feat: FeatureEncoder | None = None, max_len: int = 128):
+                 feat: FeatureEncoder | None = None, max_len: int = 128,
+                 cb_py=None):
         self.rows = rows
         self.vocab = vocab
         self.feat = feat
         self.max_len = max_len
+        # ChineseBERT 的拼音 id builder（可选）：产出每字 8 个字母 id
+        self.cb_py = cb_py
 
     def __len__(self) -> int:
         return len(self.rows)
@@ -169,6 +172,8 @@ class SpellDataset(Dataset):
         if self.feat is not None:
             item["py_ids"] = self.feat.pinyin_ids(src)[: self.max_len]
             item["sh_ids"] = self.feat.shape_ids(src)[: self.max_len]
+        if self.cb_py is not None:
+            item["cb_pinyin_ids"] = self.cb_py.encode(src)[: self.max_len]
         return item
 
 
@@ -182,15 +187,21 @@ def collate(batch: list[dict]) -> dict:
         pad = 0.0 if k == "det_labels" else PAD_ID
         out[k] = torch.tensor([x[k] + [pad] * (L - len(x[k])) for x in batch],
                               dtype=torch.float if k == "det_labels" else torch.long)
+    # ChineseBERT 拼音 id：每个字是长度 8 的列表 -> [B, L, 8]
+    if "cb_pinyin_ids" in batch[0]:
+        out["cb_pinyin_ids"] = torch.tensor([
+            x["cb_pinyin_ids"] + [[0] * 8] * (L - len(x["cb_pinyin_ids"]))
+            for x in batch], dtype=torch.long)
     out["src"] = [x["src"] for x in batch]
     out["tgt"] = [x["tgt"] for x in batch]
     out["id"] = [x["id"] for x in batch]
     return out
 
 
-def build_dataloader(rows, vocab, feat, batch_size, shuffle, num_workers=0, max_len=128):
+def build_dataloader(rows, vocab, feat, batch_size, shuffle, num_workers=0, max_len=128,
+                     cb_py=None):
     from torch.utils.data import DataLoader
-    return DataLoader(SpellDataset(rows, vocab, feat, max_len), batch_size=batch_size,
+    return DataLoader(SpellDataset(rows, vocab, feat, max_len, cb_py=cb_py), batch_size=batch_size,
                       shuffle=shuffle, num_workers=num_workers, collate_fn=collate)
 
 

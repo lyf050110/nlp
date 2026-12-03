@@ -33,7 +33,8 @@ SPLITS = ["test15", "oov", "oov_strict"]
 def main() -> int:
     device = resolve_device("auto")
     p = torch.load(CKPT_DIR / "main_v3c.pt", map_location="cpu", weights_only=False)
-    vocab = CharVocab(p["vocab_itos"])
+    from spellcheck.chinese_bert import load_vocab
+    vocab = load_vocab(p)
     from spellcheck.config import ModelConfig
     mcfg = ModelConfig(**p["model_cfg"])
     assets = load_assets()

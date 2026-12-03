@@ -40,7 +40,8 @@ COMBOS = [
 
 def load(run: str, device: str):
     p = torch.load(CKPT_DIR / f"{run}.pt", map_location="cpu", weights_only=False)
-    vocab = CharVocab(p["vocab_itos"])
+    from spellcheck.chinese_bert import load_vocab
+    vocab = load_vocab(p)
     mcfg = ModelConfig(**p["model_cfg"])
     assets = load_assets()
     feat = FeatureEncoder(assets) if (mcfg.use_pinyin or mcfg.use_shape) and assets else None

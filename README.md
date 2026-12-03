@@ -83,12 +83,28 @@ $PY scripts/02d_train_pinyin_ft.py --run-name main_v4_py_v2 --epochs 3 \
 $PY scripts/02_train.py --resume main_v4_py_v2 --run-name main_v4_py_v3 \
     --synthetic --epochs 2 --batch-size 24 --lr 5e-6 --head-lr-mult 1 --patience 2
 
+# 4d) ★ 最新正式版：ChineseBERT 编码器 + 拼音通道 + 候选重排
+#     下载权重与字形/拼音配置（约 1GB，用 hf-mirror；npy 可选，失败会跳过）
+$PY scripts/00b_setup_chinesebert.py
+# 分 4 阶段续训（独立输出头），从 bert 版继承检测头：
+#   v1: 从 main_v4_py_v3 起 3 轮；v2: 续 5 轮；v3: 独立头续 4 轮；v4: 续 4 轮（最终版）
+$PY scripts/12_train_chinesebert.py --run-name main_cb_v1 --epochs 3 \
+    --batch-size 16 --lr 5e-6 --head-lr-mult 5 --no-wang
+$PY scripts/12_train_chinesebert.py --run-name main_cb_v2 --src main_cb_v1 --epochs 5 \
+    --batch-size 16 --lr 5e-6 --head-lr-mult 3 --no-wang
+$PY scripts/12_train_chinesebert.py --run-name main_cb_v3 --src main_cb_v2 \
+    --fresh-output-head --epochs 4 --batch-size 16 --lr 6e-6 --head-lr-mult 5 --no-wang
+$PY scripts/12_train_chinesebert.py --run-name main_cb_v4 --src main_cb_v3 --epochs 4 \
+    --batch-size 16 --lr 5e-6 --head-lr-mult 4 --no-wang
+$PY scripts/10_tune_rerank.py main_cb_v4          # dev 上为该模型搜重排超参
+$PY scripts/13_eval_chinesebert.py main_cb_v4     # 重排开关 × 各测试集
+
 # 5) 评测 / 对照 / 消融 / 命令行纠错 / 网页 Demo
 $PY scripts/03_evaluate.py --run-name main_v3c    # 历史版结果 + 失败案例
 $PY scripts/08_eval_strict_oov.py                 # 旧 OOV vs 严格 OOV 对比
 $PY scripts/07_compare.py --a main --b main_v3c   # 首轮 → 历史版逐指标对照
 $PY scripts/04_experiments.py --preset quick      # E1~E5 消融
-$PY scripts/correct.py "据说过年的时侯要放鞭炮"   # 默认加载 main_v4_py_v3.pt + 重排
+$PY scripts/correct.py "据说过年的时侯要放鞭炮"   # 默认加载 main_cb_v4.pt + 重排
 $PY scripts/05_demo.py                 # Flask，浏览器打开 http://127.0.0.1:7860
 
 # 6) 候选重排（top-k 音形 + bigram 重打分，dev 调参 → 交叉评测）
@@ -201,6 +217,7 @@ final_work/
 | B2 | DirectTagger | BERT/GRU 直接序列标注，无检测分支、无软掩码 |
 | 主模型 | SoftMaskedSpell | 检测网络 + 软掩码 + 纠正网络 |
 | 增强 | + 拼音 / 字形双通道 | 拼接后线性投影回 H，可分别消融 |
+| 最新主模型 | **ChineseBERT 编码器 + 拼音通道 + 重排** | word/pinyin/glyph 三路融合预训练编码器（ACL2021），词表 23236 |
 
 **评测口径（三项必须分开报）**：句级 F1（整句全对）、检测级 F1（逐位置判错）、
 纠正级 F1（错误位置改对），外加**过纠正率**（正确位置被改动的比例）与错误类型归因。
@@ -222,6 +239,16 @@ final_work/
 **两个对收敛至关重要的实现细节**（写报告时值得强调）：
 1. 输出层与输入 embedding **绑定**（与 BERT 的 MLM head 一致），否则 21128 维随机分类头很难收敛；
 2. 检测 BCE 与纠正 CE 都做了**类别不平衡加权**（错误位置占比不足 5%），否则网络会退化成「全部不判错」。
+
+**ChineseBERT 编码器适配要点**（`spellcheck/chinese_bert.py`）：官方 `GlyceBertModel` 依赖
+transformers 4.x 的 `modeling_bert` 路径，5.x 已迁移，因此手写兼容层 =
+新版 `BertEncoder` + 自写融合 embedding（word + 拼音卷积 + 字形 npy 查表，
+`map_fc` 投影回 H）。关键差异：① 词表 23236（bert-base 21128 的超集，数据无需重建）；
+② 每字 8 个拼音字母 id（`cb_pinyin_ids`，pypinyin TONE3）；③ 5.x 的 attention mask
+须手动转成 `[B,1,1,L]` 加法形式；④ glyph 权重已在 bin 内，字体 npy 仅初始化备用；
+⑤ **输出头不绑定 word embedding**（`tie_output_emb=False`）——ChineseBERT 的 word embedding
+只是三路输入之一，与其 fusion 隐状态空间不对齐，绑定会让纠正头收敛极慢，改用独立输出头
+（从 embedding 初始化但独立更新）。该编码器与本项目的外挂拼音通道（`py_emb`）、候选重排三者可同时启用。
 
 ---
 
@@ -247,6 +274,20 @@ SIGHAN15 0.485 → **0.553**、SIGHAN14 0.371 → **0.422**、
 OOV 0.150 → **0.293**、严格 OOV 0.010 → **0.101**。
 拼音通道让检测 F1 在 SIGHAN15 从 0.606 升到 0.708，候选重排进一步提解码精度，
 两者正交互补。
+
+**最新实验分支：ChineseBERT 编码器 `main_cb_v4.pt` + 重排**（阈值 0.80，
+`tie_output_emb=False`，重排 `w_lm=1.0, w_form=0.8, margin=0.5`）：
+
+| 测试集 | 句级 F1（重排后） | 检测 F1 | 纠正 F1（重排后） | 过纠正率 |
+|---|---|---|---|---|
+| SIGHAN15 test | **0.185** | 0.366 | 0.264 | 0.0060 |
+| SIGHAN14 test | **0.126** | 0.276 | 0.193 | 0.0044 |
+| OOV | **0.240** | 0.620 | 0.500 | 0.0047 |
+| 严格 OOV | **0.076** | 0.425 | 0.150 | 0.0056 |
+
+换编码器后句级 F1 低于标准 BERT 版，但**重排收益更大**（严格 OOV 0.017→0.076），
+且 OOV 检测 F1 达 0.620，说明预训练音形信息对「定位错字 / 未见错误」有独特价值。
+完整结论见 `实验结果与结论.md` 第 2.7 节、`outputs/results/chinesebert_eval.md`。
 
 **必须说明的口径问题**：历史 `oov.jsonl` 只排除了 `train.jsonl` 的错误对，
 其中 71.4% 的错误对其实出现在 `train_synth.jsonl`、32.6% 出现在 `wang271k.jsonl`，
