@@ -1,0 +1,196 @@
+{
+  "run_name": "main_v3",
+  "args": {
+    "run_name": "main_v3",
+    "encoder": "bert",
+    "model_kind": "softmasked",
+    "epochs": 1,
+    "batch_size": 24,
+    "lr": 5e-05,
+    "max_train": -1,
+    "max_eval": -1,
+    "device": "auto",
+    "seed": 100,
+    "patience": 3,
+    "fp16": false,
+    "share_encoder": true,
+    "use_pinyin": false,
+    "use_shape": false,
+    "hard_mask": false,
+    "lambda_det": 0.5,
+    "head_lr_mult": 20.0,
+    "det_threshold": 0.5,
+    "synthetic": true,
+    "wang": true,
+    "tiny_hidden": 256,
+    "resume": ""
+  },
+  "train": {
+    "best_epoch": 1,
+    "best_score": 0.186948,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.4689,
+        "dev_sentence_f1": 0.059,
+        "dev_correction_f1": 0.388,
+        "dev_detection_f1": 0.3868,
+        "dev_over_correction": 0.007304,
+        "score": 0.1869
+      }
+    ],
+    "ckpt": "D:\\grade_3\\nlp\\final_work\\outputs\\checkpoints\\main_v3.pt"
+  },
+  "best_threshold": 0.7,
+  "test": {
+    "test15": {
+      "n_samples": 628,
+      "n_with_errors": 526,
+      "detection": {
+        "tp": 238,
+        "fp": 123,
+        "fn": 441,
+        "p": 0.6593,
+        "r": 0.3505,
+        "f1": 0.4577
+      },
+      "correction": {
+        "tp": 200,
+        "fp": 59,
+        "fn": 479,
+        "p": 0.7722,
+        "r": 0.2946,
+        "f1": 0.4264
+      },
+      "sentence": {
+        "tp": 127,
+        "fp": 156,
+        "fn": 399,
+        "p": 0.4488,
+        "r": 0.2414,
+        "f1": 0.314
+      },
+      "over_correction_rate": 0.003197,
+      "by_error_type": {
+        "其它": {
+          "total": 130,
+          "correct": 38,
+          "detected": 45,
+          "detect_rate": 0.3462,
+          "correct_rate": 0.2923
+        },
+        "同音": {
+          "total": 446,
+          "correct": 127,
+          "detected": 152,
+          "detect_rate": 0.3408,
+          "correct_rate": 0.2848
+        },
+        "形近": {
+          "total": 103,
+          "correct": 35,
+          "detected": 41,
+          "detect_rate": 0.3981,
+          "correct_rate": 0.3398
+        }
+      }
+    },
+    "test14": {
+      "n_samples": 592,
+      "n_with_errors": 485,
+      "detection": {
+        "tp": 162,
+        "fp": 108,
+        "fn": 542,
+        "p": 0.6,
+        "r": 0.2301,
+        "f1": 0.3326
+      },
+      "correction": {
+        "tp": 149,
+        "fp": 46,
+        "fn": 555,
+        "p": 0.7641,
+        "r": 0.2116,
+        "f1": 0.3315
+      },
+      "sentence": {
+        "tp": 86,
+        "fp": 122,
+        "fn": 399,
+        "p": 0.4135,
+        "r": 0.1773,
+        "f1": 0.2482
+      },
+      "over_correction_rate": 0.001667,
+      "by_error_type": {
+        "形近": {
+          "total": 128,
+          "correct": 24,
+          "detected": 25,
+          "detect_rate": 0.1953,
+          "correct_rate": 0.1875
+        },
+        "同音": {
+          "total": 456,
+          "correct": 105,
+          "detected": 114,
+          "detect_rate": 0.25,
+          "correct_rate": 0.2303
+        },
+        "其它": {
+          "total": 120,
+          "correct": 20,
+          "detected": 23,
+          "detect_rate": 0.1917,
+          "correct_rate": 0.1667
+        }
+      }
+    },
+    "oov": {
+      "n_samples": 285,
+      "n_with_errors": 285,
+      "detection": {
+        "tp": 108,
+        "fp": 62,
+        "fn": 319,
+        "p": 0.6353,
+        "r": 0.2529,
+        "f1": 0.3618
+      },
+      "correction": {
+        "tp": 44,
+        "fp": 34,
+        "fn": 383,
+        "p": 0.5641,
+        "r": 0.103,
+        "f1": 0.1743
+      },
+      "sentence": {
+        "tp": 20,
+        "fp": 131,
+        "fn": 265,
+        "p": 0.1325,
+        "r": 0.0702,
+        "f1": 0.0917
+      },
+      "over_correction_rate": 0.003595,
+      "by_error_type": {
+        "同音": {
+          "total": 310,
+          "correct": 38,
+          "detected": 84,
+          "detect_rate": 0.271,
+          "correct_rate": 0.1226
+        },
+        "形近": {
+          "total": 117,
+          "correct": 6,
+          "detected": 24,
+          "detect_rate": 0.2051,
+          "correct_rate": 0.0513
+        }
+      }
+    }
+  }
+}

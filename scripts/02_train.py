@@ -56,6 +56,8 @@ def build_parser():
                     help="随机初始化头相对 BERT 主体的学习率倍数")
     ap.add_argument("--det-threshold", type=float, default=0.5)
     ap.add_argument("--synthetic", action="store_true", help="把合成增强集加入训练")
+    ap.add_argument("--wang", action="store_true",
+                    help="把 Wang271K 大规模合成语料加入训练（需先跑 01b_build_wang.py）")
     ap.add_argument("--tiny-hidden", type=int, default=256)
     ap.add_argument("--resume", default="",
                     help="从已有 run-name 的 checkpoint 续训；模型结构沿用该 checkpoint，"
@@ -78,6 +80,13 @@ def main():
         syn = read_jsonl(DATA_PROCESSED / "train_synth.jsonl")
         train_rows += syn
         log.info(f"加入合成增强 {len(syn)} 条 -> 训练共 {len(train_rows)} 条")
+    if a.wang:
+        wang = read_jsonl(DATA_PROCESSED / "wang271k.jsonl")
+        if not wang:
+            log.error("找不到 wang271k.jsonl，请先运行 scripts/01b_build_wang.py")
+            return 2
+        train_rows += wang
+        log.info(f"加入 Wang271K {len(wang)} 条 -> 训练共 {len(train_rows)} 条")
     if not train_rows:
         log.error("没有训练数据，请先运行 python scripts/01_build_data.py")
         return 2

@@ -30,7 +30,7 @@ def pick_ckpt(run_name: str | None) -> Path:
         if not p.exists():
             raise FileNotFoundError(f"找不到 {p}")
         return p
-    for name in ["main.pt", "tiny_main.pt", "quick_E1_enhanced.pt"]:
+    for name in ["main_v3c.pt", "main_v2.pt", "main.pt", "tiny_main.pt", "quick_E1_enhanced.pt"]:
         p = CKPT_DIR / name
         if p.exists():
             return p

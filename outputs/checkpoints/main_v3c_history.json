@@ -1,0 +1,49 @@
+{
+  "run_name": "main_v3c",
+  "best_epoch": 1,
+  "best_score": 0.375605,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.0929,
+      "dev_sentence_f1": 0.278,
+      "dev_correction_f1": 0.529,
+      "dev_detection_f1": 0.5612,
+      "dev_over_correction": 0.00559,
+      "score": 0.3756
+    }
+  ],
+  "model_cfg": {
+    "encoder": "bert",
+    "hidden": 768,
+    "tiny_hidden": 256,
+    "tiny_layers": 1,
+    "share_encoder": true,
+    "det_gru_layers": 1,
+    "use_pinyin": false,
+    "use_shape": false,
+    "feat_dim": 64,
+    "hard_mask": false,
+    "det_threshold": 0.7,
+    "dropout": 0.1
+  },
+  "train_cfg": {
+    "epochs": 1,
+    "batch_size": 24,
+    "lr": 2e-05,
+    "head_lr_mult": 20.0,
+    "weight_decay": 0.01,
+    "lambda_det": 0.5,
+    "det_pos_weight": 8.0,
+    "max_grad_norm": 1.0,
+    "num_workers": 0,
+    "max_train": -1,
+    "max_eval": -1,
+    "device": "cuda",
+    "fp16": false,
+    "seed": 100,
+    "run_name": "main_v3c",
+    "patience": 2,
+    "log_every": 50
+  }
+}
