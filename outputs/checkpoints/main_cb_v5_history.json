@@ -1,0 +1,59 @@
+{
+  "run_name": "main_cb_v5",
+  "best_epoch": 0,
+  "best_score": 0.11969850000000001,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.9581,
+      "dev_sentence_f1": 0.0071,
+      "dev_correction_f1": 0.1484,
+      "dev_detection_f1": 0.2682,
+      "dev_over_correction": 0.008295,
+      "score": 0.0595
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6275,
+      "dev_sentence_f1": 0.0177,
+      "dev_correction_f1": 0.2264,
+      "dev_detection_f1": 0.2941,
+      "dev_over_correction": 0.010234,
+      "score": 0.0961
+    }
+  ],
+  "model_cfg": {
+    "encoder": "chinese_bert",
+    "hidden": 768,
+    "tiny_hidden": 256,
+    "tiny_layers": 1,
+    "share_encoder": true,
+    "det_gru_layers": 1,
+    "use_pinyin": true,
+    "use_shape": false,
+    "feat_dim": 64,
+    "hard_mask": false,
+    "det_threshold": 0.5,
+    "dropout": 0.1,
+    "tie_output_emb": false
+  },
+  "train_cfg": {
+    "epochs": 3,
+    "batch_size": 16,
+    "lr": 4e-06,
+    "head_lr_mult": 3.0,
+    "weight_decay": 0.01,
+    "lambda_det": 0.5,
+    "det_pos_weight": 8.0,
+    "max_grad_norm": 1.0,
+    "num_workers": 0,
+    "max_train": -1,
+    "max_eval": -1,
+    "device": "cuda",
+    "fp16": false,
+    "seed": 100,
+    "run_name": "main_cb_v5",
+    "patience": 2,
+    "log_every": 200
+  }
+}

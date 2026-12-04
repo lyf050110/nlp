@@ -35,7 +35,7 @@ log = get_logger()
 def build_parser():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-name", default="main")
-    ap.add_argument("--encoder", choices=["bert", "tiny"], default="tiny")
+    ap.add_argument("--encoder", choices=["bert", "tiny", "electra"], default="tiny")
     ap.add_argument("--model-kind", choices=["softmasked", "tagger"], default="softmasked")
     ap.add_argument("--epochs", type=int, default=6)
     ap.add_argument("--batch-size", type=int, default=16)
@@ -55,6 +55,8 @@ def build_parser():
     ap.add_argument("--head-lr-mult", type=float, default=10.0,
                     help="随机初始化头相对 BERT 主体的学习率倍数")
     ap.add_argument("--det-threshold", type=float, default=0.5)
+    ap.add_argument("--independent-head", action="store_true",
+                    help="纠正头与字嵌入解绑；ELECTRA / ChineseBERT 等非 MLM 预训练模型必须开启")
     ap.add_argument("--synthetic", action="store_true", help="把合成增强集加入训练")
     ap.add_argument("--wang", action="store_true",
                     help="把 Wang271K 大规模合成语料加入训练（需先跑 01b_build_wang.py）")
@@ -73,6 +75,12 @@ def main():
     if a.encoder == "bert" and not has_bert_weights():
         log.error("未找到 BERT 权重。请先运行 python scripts/00_setup.py，或改用 --encoder tiny")
         return 2
+    if a.encoder == "electra":
+        from spellcheck.config import ELECTRA_DIR
+        if not (ELECTRA_DIR / "pytorch_model.bin").exists():
+            log.error(f"未找到 ELECTRA 权重：{ELECTRA_DIR}。"
+                      f"请先运行 python scripts/00c_setup_electra.py")
+            return 2
 
     train_rows = read_jsonl(DATA_PROCESSED / "train.jsonl")
     dev_rows = read_jsonl(DATA_PROCESSED / "dev.jsonl")
@@ -104,6 +112,7 @@ def main():
         use_shape=bool(need_feat and assets) and a.use_shape,
         hard_mask=a.hard_mask, det_threshold=a.det_threshold,
         tiny_hidden=a.tiny_hidden,
+        tie_output_emb=not a.independent_head,
     )
     # ---- 断点续训：结构完全沿用起点 checkpoint，命令行只控制训练超参 ----
     resume_payload = None

@@ -45,6 +45,35 @@ class BertEncoder(nn.Module):
         return out.last_hidden_state
 
 
+class ElectraEncoder(nn.Module):
+    """ELECTRA 判别式编码器。
+
+    ELECTRA 的预训练任务是「逐 token 判断该位置是否被 generator 替换过」，
+    与拼写纠错的检测任务（判断每个字是否写错）同构，故作为 BERT 的替换
+    backbone 做对照。注意：其 word embedding 未经 MLM 训练，不是「可解码」
+    的字义空间，输出层不应与之绑定（tie_output_emb 需为 False）。
+    """
+
+    def __init__(self, path: Path | str):
+        super().__init__()
+        from transformers import ElectraModel
+        self.enc = ElectraModel.from_pretrained(str(path))
+        self.out_dim = int(self.enc.config.hidden_size)
+
+    def embed(self, ids: torch.Tensor) -> torch.Tensor:
+        return self.enc.get_input_embeddings()(ids)
+
+    def embedding_weight(self) -> torch.Tensor:
+        return self.enc.get_input_embeddings().weight
+
+    def forward(self, input_ids: torch.Tensor | None = None,
+                inputs_embeds: torch.Tensor | None = None,
+                attention_mask: torch.Tensor | None = None) -> torch.Tensor:
+        out = self.enc(input_ids=input_ids, inputs_embeds=inputs_embeds,
+                       attention_mask=attention_mask)
+        return out.last_hidden_state
+
+
 class TinyEncoder(nn.Module):
     """无预训练权重时的替身：Embedding + BiGRU，输出形状与 BERT 一致。"""
 
@@ -91,6 +120,14 @@ def build_encoder(mcfg: ModelConfig, vocab_size: int) -> nn.Module:
                 f"未找到 ChineseBERT 权重：{CHINESE_BERT_DIR}。"
                 f"请先运行 `python scripts/00b_setup_chinesebert.py`")
         enc = ChineseBertEncoder(CHINESE_BERT_DIR)
+        mcfg.hidden = enc.out_dim
+    elif mcfg.encoder == "electra":
+        from .config import ELECTRA_DIR
+        if not (ELECTRA_DIR / "pytorch_model.bin").exists():
+            raise FileNotFoundError(
+                f"未找到 ELECTRA 权重：{ELECTRA_DIR}。"
+                f"请先运行 `python scripts/00c_setup_electra.py`")
+        enc = ElectraEncoder(ELECTRA_DIR)
         mcfg.hidden = enc.out_dim
     elif mcfg.encoder == "tiny":
         enc = TinyEncoder(vocab_size, mcfg.tiny_hidden, mcfg.tiny_layers)

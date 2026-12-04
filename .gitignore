@@ -13,6 +13,7 @@ models/bert-base-chinese/pytorch_model.bin
 models/bert-base-chinese/.cache/
 # ChineseBERT 权重与字形 npy（模型 .bin 已由上面 *.bin 忽略；npy 单文件 >100MB 也会超 GitHub 限制）
 models/chinese-bert-base/
+models/chinese-electra-180g-base-discriminator/
 outputs/checkpoints/*.pt
 *.log
 # Wang271K 原始与解析语料体积约 100MB，不入库；用 01b_build_wang.py 重新生成

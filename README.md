@@ -294,6 +294,26 @@ OOV 0.150 → **0.293**、严格 OOV 0.010 → **0.101**。
 与正式版的 0.617 基本持平，严格 OOV 则不如正式版。完整结论见
 `实验结果与结论.md` 第 2.7 节、`outputs/results/chinesebert_eval.md`。
 
+**编码器与解码的进一步验证**（三路尝试均未超过正式版，详见 `实验结果与结论.md` 2.8）：
+
+| 尝试 | 条件 | SIGHAN15 句级 | 结论 |
+|---|---|---|---|
+| 换 ELECTRA 编码器 | 10 轮、1.26 万条，同 BERT 条件 | 0.1667（BERT 0.3548） | 判别式预训练缺少字符级监督 |
+| 解码参数联合搜索 | 450 组（阈值 × w_lm × w_form × margin） | dev 0.4286 → 0.4147 | 降阈值提召回，句级反降 |
+| 四模型集成 | 主模型 + 3 个随机种子 | 0.5333 | token 级提升、句级下降 |
+
+三条路线失败的原因相同：句级 F1 要求整句全对，**任何一处多改都会让整句作废**。集成把检测
+F1 从 0.7082 提到 0.7277、纠正从 0.6853 提到 0.7082，但句级反而掉 0.026。因此 0.553 是
+「BERT + 当前语料规模」下这套框架的上限，继续提升需要换任务范式或更大规模真实语料。
+
+```bash
+$PY scripts/00c_setup_electra.py                  # 可选：ELECTRA 对照实验
+$PY scripts/02_train.py --encoder electra --independent-head --share-encoder \
+    --synthetic --epochs 10 --batch-size 24 --lr 2e-5 --head-lr-mult 10 --run-name electra_v1
+$PY scripts/14_tune_decode.py                     # 阈值 × 重排超参联合搜索（不训练）
+$PY scripts/15_eval_ensemble.py --runs main_v4_py_v3,ens_s101,ens_s202,ens_s303
+```
+
 **必须说明的口径问题**：历史 `oov.jsonl` 只排除了 `train.jsonl` 的错误对，
 其中 71.4% 的错误对其实出现在 `train_synth.jsonl`、32.6% 出现在 `wang271k.jsonl`，
 并不是严格的「未见错误对」。新建的 `oov_strict.jsonl` 把三个训练来源全部排除；

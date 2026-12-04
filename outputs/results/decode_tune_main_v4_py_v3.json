@@ -1,0 +1,166 @@
+{
+  "run_name": "main_v4_py_v3",
+  "baseline": {
+    "threshold": 0.8,
+    "w_lm": 1.0,
+    "w_form": 0.4,
+    "margin": 1.5
+  },
+  "baseline_score": 0.4686,
+  "best": {
+    "threshold": 0.75,
+    "w_lm": 0.6,
+    "w_form": 0.4,
+    "margin": 1.0
+  },
+  "best_score": 0.4872,
+  "best_on_fold_a": {
+    "threshold": 0.75,
+    "w_lm": 0.6,
+    "w_form": 0.4,
+    "margin": 1.5
+  },
+  "fold_b_check": {
+    "best_a_score": 0.5234,
+    "baseline_score": 0.5131,
+    "n": 228
+  },
+  "verified_full": {
+    "sent_f1": 0.4147,
+    "det_f1": 0.6281,
+    "cor_f1": 0.6005,
+    "over": 0.00361
+  },
+  "top10": [
+    {
+      "threshold": 0.75,
+      "w_lm": 0.6,
+      "w_form": 0.4,
+      "margin": 1.0,
+      "score_full": 0.4872,
+      "score_A": 0.4559,
+      "score_B": 0.5344,
+      "sent_f1": 0.4147,
+      "det_f1": 0.6281,
+      "cor_f1": 0.6005,
+      "over": 0.00361
+    },
+    {
+      "threshold": 0.75,
+      "w_lm": 0.6,
+      "w_form": 0.2,
+      "margin": 1.0,
+      "score_full": 0.4862,
+      "score_A": 0.4573,
+      "score_B": 0.5297,
+      "sent_f1": 0.4127,
+      "det_f1": 0.6281,
+      "cor_f1": 0.6007,
+      "over": 0.00338
+    },
+    {
+      "threshold": 0.75,
+      "w_lm": 0.6,
+      "w_form": 0.8,
+      "margin": 1.5,
+      "score_full": 0.4855,
+      "score_A": 0.4559,
+      "score_B": 0.5303,
+      "sent_f1": 0.4127,
+      "det_f1": 0.6281,
+      "cor_f1": 0.5993,
+      "over": 0.00361
+    },
+    {
+      "threshold": 0.75,
+      "w_lm": 1.0,
+      "w_form": 0.4,
+      "margin": 1.0,
+      "score_full": 0.4852,
+      "score_A": 0.4542,
+      "score_B": 0.532,
+      "sent_f1": 0.4147,
+      "det_f1": 0.6281,
+      "cor_f1": 0.5962,
+      "over": 0.0041
+    },
+    {
+      "threshold": 0.75,
+      "w_lm": 0.6,
+      "w_form": 0.8,
+      "margin": 0.5,
+      "score_full": 0.4851,
+      "score_A": 0.4537,
+      "score_B": 0.5325,
+      "sent_f1": 0.4185,
+      "det_f1": 0.6281,
+      "cor_f1": 0.5909,
+      "over": 0.00469
+    },
+    {
+      "threshold": 0.75,
+      "w_lm": 0.6,
+      "w_form": 0.2,
+      "margin": 0.5,
+      "score_full": 0.485,
+      "score_A": 0.4545,
+      "score_B": 0.5308,
+      "sent_f1": 0.4147,
+      "det_f1": 0.6281,
+      "cor_f1": 0.5955,
+      "over": 0.00406
+    },
+    {
+      "threshold": 0.75,
+      "w_lm": 0.6,
+      "w_form": 0.4,
+      "margin": 0.3,
+      "score_full": 0.4848,
+      "score_A": 0.4551,
+      "score_B": 0.5296,
+      "sent_f1": 0.4166,
+      "det_f1": 0.6281,
+      "cor_f1": 0.5927,
+      "over": 0.00442
+    },
+    {
+      "threshold": 0.75,
+      "w_lm": 0.6,
+      "w_form": 0.8,
+      "margin": 1.0,
+      "score_full": 0.4848,
+      "score_A": 0.4538,
+      "score_B": 0.5314,
+      "sent_f1": 0.4147,
+      "det_f1": 0.6281,
+      "cor_f1": 0.5952,
+      "over": 0.00419
+    },
+    {
+      "threshold": 0.75,
+      "w_lm": 0.6,
+      "w_form": 0.4,
+      "margin": 1.5,
+      "score_full": 0.4843,
+      "score_A": 0.4584,
+      "score_B": 0.5234,
+      "sent_f1": 0.4089,
+      "det_f1": 0.6281,
+      "cor_f1": 0.6015,
+      "over": 0.0032
+    },
+    {
+      "threshold": 0.75,
+      "w_lm": 1.0,
+      "w_form": 0.8,
+      "margin": 1.5,
+      "score_full": 0.4842,
+      "score_A": 0.4518,
+      "score_B": 0.5332,
+      "sent_f1": 0.4127,
+      "det_f1": 0.6281,
+      "cor_f1": 0.5965,
+      "over": 0.00397
+    }
+  ]
+}

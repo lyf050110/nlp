@@ -1,0 +1,101 @@
+{
+  "runs": [
+    "main_v4_py_v3",
+    "ens_s101",
+    "ens_s202",
+    "ens_s303"
+  ],
+  "threshold": 0.75,
+  "rerank": {
+    "w_lm": 1.0,
+    "w_form": 0.4,
+    "margin": 1.5
+  },
+  "threshold_scan": [
+    {
+      "threshold": 0.4,
+      "score": 0.3677,
+      "sent_f1": 0.1954
+    },
+    {
+      "threshold": 0.45,
+      "score": 0.3832,
+      "sent_f1": 0.2222
+    },
+    {
+      "threshold": 0.5,
+      "score": 0.3994,
+      "sent_f1": 0.2533
+    },
+    {
+      "threshold": 0.55,
+      "score": 0.4156,
+      "sent_f1": 0.2806
+    },
+    {
+      "threshold": 0.6,
+      "score": 0.4426,
+      "sent_f1": 0.3215
+    },
+    {
+      "threshold": 0.65,
+      "score": 0.4691,
+      "sent_f1": 0.3663
+    },
+    {
+      "threshold": 0.7,
+      "score": 0.484,
+      "sent_f1": 0.3981
+    },
+    {
+      "threshold": 0.75,
+      "score": 0.4937,
+      "sent_f1": 0.4251
+    },
+    {
+      "threshold": 0.8,
+      "score": 0.4707,
+      "sent_f1": 0.4296
+    },
+    {
+      "threshold": 0.85,
+      "score": 0.3123,
+      "sent_f1": 0.3049
+    },
+    {
+      "threshold": 0.9,
+      "score": 0.0394,
+      "sent_f1": 0.0413
+    }
+  ],
+  "results": {
+    "test15": {
+      "sent_f1": 0.5333,
+      "det_f1": 0.7277,
+      "cor_f1": 0.7082,
+      "over": 0.00423,
+      "score": 0.6011
+    },
+    "test14": {
+      "sent_f1": 0.3938,
+      "det_f1": 0.6049,
+      "cor_f1": 0.6005,
+      "over": 0.00439,
+      "score": 0.4743
+    },
+    "oov": {
+      "sent_f1": 0.3166,
+      "det_f1": 0.6845,
+      "cor_f1": 0.6248,
+      "over": 0.00465,
+      "score": 0.4376
+    },
+    "oov_strict": {
+      "sent_f1": 0.1143,
+      "det_f1": 0.6226,
+      "cor_f1": 0.241,
+      "over": 0.00383,
+      "score": 0.1631
+    }
+  }
+}
