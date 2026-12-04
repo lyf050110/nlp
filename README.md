@@ -104,7 +104,8 @@ $PY scripts/03_evaluate.py --run-name main_v3c    # 历史版结果 + 失败案�
 $PY scripts/08_eval_strict_oov.py                 # 旧 OOV vs 严格 OOV 对比
 $PY scripts/07_compare.py --a main --b main_v3c   # 首轮 → 历史版逐指标对照
 $PY scripts/04_experiments.py --preset quick      # E1~E5 消融
-$PY scripts/correct.py "据说过年的时侯要放鞭炮"   # 默认加载 main_cb_v4.pt + 重排
+$PY scripts/correct.py "据说过年的时侯要放鞭炮"   # 默认加载 main_v4_py_v3.pt + 重排
+$PY scripts/correct.py "据说过年的时侯要放鞭炮" --run-name main_cb_v4   # ChineseBERT 对照版
 $PY scripts/05_demo.py                 # Flask，浏览器打开 http://127.0.0.1:7860
 
 # 6) 候选重排（top-k 音形 + bigram 重打分，dev 调参 → 交叉评测）
@@ -275,8 +276,9 @@ OOV 0.150 → **0.293**、严格 OOV 0.010 → **0.101**。
 拼音通道让检测 F1 在 SIGHAN15 从 0.606 升到 0.708，候选重排进一步提解码精度，
 两者正交互补。
 
-**最新实验分支：ChineseBERT 编码器 `main_cb_v4.pt` + 重排**（阈值 0.80，
-`tie_output_emb=False`，重排 `w_lm=1.0, w_form=0.8, margin=0.5`）：
+**对照实验分支：ChineseBERT 编码器 `main_cb_v4.pt` + 重排**（阈值 0.80，
+`tie_output_emb=False`，重排 `w_lm=1.0, w_form=0.8, margin=0.5`）。该分支需用
+`--run-name main_cb_v4` 显式调用，**不作为默认模型**：
 
 | 测试集 | 句级 F1（重排后） | 检测 F1 | 纠正 F1（重排后） | 过纠正率 |
 |---|---|---|---|---|
@@ -285,9 +287,12 @@ OOV 0.150 → **0.293**、严格 OOV 0.010 → **0.101**。
 | OOV | **0.240** | 0.620 | 0.500 | 0.0047 |
 | 严格 OOV | **0.076** | 0.425 | 0.150 | 0.0056 |
 
-换编码器后句级 F1 低于标准 BERT 版，但**重排收益更大**（严格 OOV 0.017→0.076），
-且 OOV 检测 F1 达 0.620，说明预训练音形信息对「定位错字 / 未见错误」有独特价值。
-完整结论见 `实验结果与结论.md` 第 2.7 节、`outputs/results/chinesebert_eval.md`。
+换编码器后句级 F1 明显低于标准 BERT 版（0.185 对 0.553），主要受训练语料规模限制
+（1.26 万条，未用 Wang271K）。有价值的部分是两条：**输出头必须与字嵌入解绑**（绑定头
+训 8 轮仅 0.092，独立头 4 轮即 0.127），以及**重排在标准测试集上增益更大**
+（SIGHAN15 0.155→0.185，而正式版因超参为 OOV 优化而微降 0.006）。OOV 检测 F1 0.620
+与正式版的 0.617 基本持平，严格 OOV 则不如正式版。完整结论见
+`实验结果与结论.md` 第 2.7 节、`outputs/results/chinesebert_eval.md`。
 
 **必须说明的口径问题**：历史 `oov.jsonl` 只排除了 `train.jsonl` 的错误对，
 其中 71.4% 的错误对其实出现在 `train_synth.jsonl`、32.6% 出现在 `wang271k.jsonl`，

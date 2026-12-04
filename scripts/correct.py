@@ -49,8 +49,9 @@ def main():
     if a.run_name:
         ck = CKPT_DIR / f"{a.run_name}.pt"
     else:
-        # 优先当前正式模型 main_cb_v4.pt（ChineseBERT+拼音+重排）；否则回退历史版本
-        cand = [CKPT_DIR / "main_cb_v4.pt", CKPT_DIR / "main_v4_py_v3.pt",
+        # 正式模型 main_v4_py_v3.pt（BERT+拼音+重排，SIGHAN15 句级 0.553）；
+        # ChineseBERT 实验版 main_cb_v4.pt 句级仅 0.185，需用 --run-name 显式指定
+        cand = [CKPT_DIR / "main_v4_py_v3.pt",
                 CKPT_DIR / "main_v3c.pt", CKPT_DIR / "main_v2.pt", CKPT_DIR / "main.pt"] + sorted(
             CKPT_DIR.glob("*.pt"), key=lambda x: -x.stat().st_mtime)
         ck = next((p for p in cand if p.exists()), None)
