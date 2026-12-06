@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>中文拼写纠错项目答辩文档</title>
+<meta name="docx-page-size" content="A4">
+<style>
+:root {
+  --ff-heading: "SimHei", "黑体", sans-serif;
+  --ff-body: "SimSun", "宋体", serif;
+  --ff-mono: "Consolas", "Courier New", monospace;
+  --fs-h1: 15pt;
+  --fs-h2: 14pt;
+  --fs-body: 12pt;
+  --fs-table: 10.5pt;
+  --fs-note: 11pt;
+  --fs-doctitle: 18pt;
+  --lh-body: 20pt;
+  --color-text: #000000;
+  --color-muted: #444444;
+  --color-line: #999999;
+  --color-pre-bg: #F4F4F4;
+  --spacing-h1-before: 30pt;
+  --spacing-h1-after: 30pt;
+  --spacing-h2-before: 18pt;
+  --spacing-h2-after: 18pt;
+  --spacing-para: 6pt;
+  --page-content-width: 15.6cm;
+}
+body {
+  max-width: var(--page-content-width);
+  margin-left: auto;
+  margin-right: auto;
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+}
+p {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-align: justify;
+  text-indent: 2em;
+  margin-top: var(--spacing-para);
+  margin-bottom: var(--spacing-para);
+}
+h1 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold, bold);
+  text-align: center;
+  text-indent: 0;
+  margin-top: var(--spacing-h1-before);
+  margin-bottom: var(--spacing-h1-after);
+}
+h2 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold, bold);
+  text-align: left;
+  text-indent: 0;
+  margin-top: var(--spacing-h2-before);
+  margin-bottom: var(--spacing-h2-after);
+}
+p.doc-title {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-doctitle);
+  font-weight: bold;
+  text-align: center;
+  text-indent: 0;
+  margin-top: 0;
+  margin-bottom: 6pt;
+}
+p.doc-sub {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  text-align: center;
+  text-indent: 0;
+  color: var(--color-muted);
+  margin-top: 0;
+  margin-bottom: 24pt;
+}
+p.script-note {
+  font-family: var(--ff-body);
+  font-size: var(--fs-note);
+  line-height: var(--lh-body);
+  text-align: justify;
+  text-indent: 0;
+  color: var(--color-muted);
+  margin-top: var(--spacing-para);
+  margin-bottom: var(--spacing-para);
+}
+pre {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-table);
+  line-height: 1.5;
+  text-align: left;
+  background: var(--color-pre-bg);
+  margin-top: var(--spacing-para);
+  margin-bottom: var(--spacing-para);
+  padding: 6pt;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--ff-body);
+  font-size: var(--fs-table);
+  margin-top: var(--spacing-para);
+  margin-bottom: var(--spacing-para);
+}
+th, td {
+  border: 1px solid var(--color-line);
+  padding: 3pt 5pt;
+  line-height: 1.4;
+  text-align: left;
+  text-indent: 0;
+}
+th {
+  font-family: var(--ff-heading);
+  font-weight: bold;
+  text-align: center;
+}
+td {
+  font-family: var(--ff-body);
+}
+@page {
+  margin: 2.54cm 3.17cm 2.54cm 3.17cm;
+  @top-center { content: "电子科技大学成都学院项目设计报告"; }
+  @bottom-center { content: counter(page); }
+}
+</style>
+</head>
+<body>
+<section role="body" data-page-restart="1">
+
+<p class="doc-title">中文拼写纠错项目答辩文档</p>
+<p class="doc-sub">基于 Soft-Masked BERT 的字级纠错系统</p>
+
+<h1 id="section-1">一、项目概述</h1>
+<p>本项目复现并扩展 Soft-Masked BERT（Zhang et al., ACL 2020），解决中文拼写纠错任务（Chinese Spelling Correction, CSC）。任务范围严格限定为字级等长替换：输入一句可能含错别字的中文，输出错误位置与正确字符；不处理语法、语序、篇章级错误，也不涉及 OCR、ASR 等场景。</p>
+<p>正式版在 SIGHAN15 测试集上（检测阈值 0.80）取得句级 F1 <strong>0.553</strong>、检测 F1 <strong>0.708</strong>、纠正 F1 <strong>0.679</strong>、过纠正率 <strong>0.0028</strong>。</p>
+<p>工程形态为核心包与脚本入口解耦：<code>spellcheck/</code> 含 12 个模块（配置、数据、特征、模型、训练、评测、重排、推理等），<code>scripts/</code> 含 16 个编号入口，另附 Flask 网页 Demo。全流程离线可复现，命令行一条语句即可完成纠错。</p>
+<p class="script-note"><strong>讲稿要点：</strong>项目做中文拼写纠错，只处理字级替换，例如「时侯」改为「时候」。我们在 Soft-Masked BERT 基础上完成复现与增强，SIGHAN15 句级 F1 为 0.553。</p>
+
+<h1 id="section-2">二、系统架构</h1>
+<p>系统采用五层结构，层与层之间只通过统一格式的数据和配置对象耦合。</p>
+<table>
+<thead>
+<tr><th>层次</th><th>主要组成</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td>数据层</td><td>data/processed/*.jsonl</td><td>统一格式：一条样本含 src、tgt、errors（位置与错字正字），src 与 tgt 等长</td></tr>
+<tr><td>特征层</td><td>字表、拼音表、形近表、bigram 语言模型</td><td>字表与 bert-base-chinese 严格对齐（21128 token）；拼音 392 类、形近 573 组</td></tr>
+<tr><td>模型层</td><td>检测网络、软掩码、纠正网络</td><td>拼音与字形双通道可分别开关，用于消融</td></tr>
+<tr><td>评测层</td><td>句级、检测级、纠正级三级指标</td><td>另含过纠正率与错误类型归因（同音、形近、其它）</td></tr>
+<tr><td>应用层</td><td>Python API、命令行、Flask 网页</td><td>默认加载正式版权重并启用候选重排</td></tr>
+</tbody>
+</table>
+<p>分层的好处是实验可切分：换编码器、改解码策略、调阈值都不需要改动其他层。</p>
+<p class="script-note"><strong>讲稿要点：</strong>架构分五层，核心在模型层的三段式——先判断每个位置是否出错，再做软掩码，最后让纠正网络在软掩码表示上给出正确字。</p>
+
+<h1 id="section-3">三、模型设计</h1>
+
+<h2 id="section-3-1">3.1 三段式前向</h2>
+<p>设字符嵌入为 e<sub>i</sub>，检测网络（BiGRU 加线性层、sigmoid 输出）给出每个位置的错误概率 p<sub>i</sub>，软掩码按下面的方式构造：</p>
+<pre>e_i' = p_i · e_mask + (1 − p_i) · e_i</pre>
+<p>其中 e_mask 是可学习的 [MASK] 向量。软掩码把「哪里可能出错」这一判断以加权形式递给纠正网络，而不是硬性替换——这是它与「先检测、再直接替换为 [MASK]」的关键区别。纠正网络在 e_i' 上做 BERT 编码，输出层给出每个位置的字表概率分布。</p>
+
+<h2 id="section-3-2">3.2 三个影响收敛的实现细节</h2>
+<p>第一，输出层与输入字嵌入绑定。纠正头与 word embedding 共享权重，与 BERT 的 MLM 头同理。若不绑定，21128 维的随机分类头收敛极慢，这是实测结论而非设计偏好。</p>
+<p>第二，类别不平衡加权。错字位置占比不足 5%，检测使用加权二元交叉熵、纠正使用加权交叉熵，权重按错误与正确样本比例设置；否则网络会退化成「全部判为无错」。</p>
+<p>第三，掩码位置的 L1 约束。对软掩码向量施加正则，避免 p<sub>i</sub> 长期停在中间值导致表示模糊。</p>
+
+<h2 id="section-3-3">3.3 音形双通道</h2>
+<p>在字符嵌入之外并联两路特征，拼接后经 fuse 层投影回隐层维度。拼音通道把每个字映射到 392 类拼音之一，经独立 embedding 得到向量；字形通道由形近字表（573 组）给出结构相近字的集合。两路特征可分别开关，E1~E5 消融即基于此设计。</p>
+<p>拼音通道的收益是可量化的：引入后 SIGHAN15 检测 F1 从 0.606 升到 0.708，说明音近线索对「定位错字」确有帮助。</p>
+
+<h2 id="section-3-4">3.4 候选重排</h2>
+<p>纠正头的 argmax 不一定最优。解码阶段取 top-8 候选，用三项加权重新打分：</p>
+<pre>score(c) = log P_model(c) + w_lm·[log P(c|prev) + log P(next|c)] + w_form·1[同音或形近]</pre>
+<p>其中 bigram 语言模型只从训练集目标句统计，不触碰测试集以避免泄漏。关键设计是原字始终作为候选参与打分，只有综合分领先原字超过 margin 才改写——这一条是低过纠正率的直接来源。正式版超参由 dev 搜索得到：w_lm = 1.0、w_form = 0.4、margin = 1.5。</p>
+<p class="script-note"><strong>讲稿要点：</strong>模型是三段式：检测网络给出每个位置的出错概率，用它做软掩码，再让纠正网络在软掩码表示上预测正确字。解码阶段加了候选重排，但原字也参与打分、只有明显更优才改，这样才把过纠正率压到千分之三。</p>
+
+<h1 id="section-4">四、数据与训练</h1>
+<table>
+<thead>
+<tr><th>集合</th><th>规模</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td>train</td><td>5118（含错 5091）</td><td>SIGHAN 2013/2014/2015 合并去重</td></tr>
+<tr><td>train_synth</td><td>7486</td><td>用音近、形近混淆集合成</td></tr>
+<tr><td>wang271k</td><td>260,982</td><td>Wang 等 2018 年大规模合成语料，经字表过滤与位置校验</td></tr>
+<tr><td>dev</td><td>569</td><td>用于阈值校准与调参，不参与测试</td></tr>
+<tr><td>test15 / test14</td><td>628 / 592</td><td>SIGHAN 2015 / 2014 测试集</td></tr>
+<tr><td>oov（历史口径）</td><td>285</td><td>早期构建的 OOV 集</td></tr>
+<tr><td>oov_strict（严格）</td><td>300 句、251 个错误对</td><td>与 train、train_synth、wang271k 三重零重叠</td></tr>
+</tbody>
+</table>
+<p>严格 OOV 集是项目中途补建的。原 OOV 集有 71.4% 的错误对实际出现在合成训练集中，属于先验泄漏，指标被高估。重建零重叠集合后，句级 F1 从 0.150 降到 0.010，才看到真实的泛化水平。</p>
+<p>训练配置为 bert-base-chinese 双编码器共享、batch 24、学习率 5e-5（头部 20 倍）、6 轮首训加 10 轮续训，再做拼音通道结构扩展 3 轮与温和微调 2 轮，累计 21 轮。硬件为单张 RTX 4060 Laptop（8 GB），随机种子固定，全流程可复现。</p>
+<p class="script-note"><strong>讲稿要点：</strong>数据上踩过一个坑——最早的 OOV 测试集与合成训练集有七成错误对重叠，泛化能力被高估。重建严格 OOV 后指标从 0.15 掉到 0.01，这才是没注水的数字。</p>
+
+<h1 id="section-5">五、实验结果</h1>
+
+<h2 id="section-5-1">5.1 主结果</h2>
+<table>
+<thead>
+<tr><th>测试集</th><th>句级 F1</th><th>检测 F1</th><th>纠正 F1</th><th>过纠正率</th></tr>
+</thead>
+<tbody>
+<tr><td>SIGHAN15 test</td><td><strong>0.553</strong></td><td>0.708</td><td>0.679</td><td>0.0028</td></tr>
+<tr><td>SIGHAN14 test</td><td><strong>0.422</strong></td><td>0.579</td><td>0.561</td><td>0.0029</td></tr>
+<tr><td>OOV（历史口径）</td><td><strong>0.293</strong></td><td>0.617</td><td>0.548</td><td>0.0031</td></tr>
+<tr><td>严格 OOV</td><td><strong>0.101</strong></td><td>0.425</td><td>0.180</td><td>0.0048</td></tr>
+</tbody>
+</table>
+
+<h2 id="section-5-2">5.2 迭代轨迹</h2>
+<p>SIGHAN15 句级 F1 的提升路径为：0.300（首训 6 轮）→ 0.352（续训 10 轮）→ 0.489（引入 Wang271K）→ 0.553（拼音通道与候选重排）。四次迭代分别对应训练不足、数据规模、特征补充、解码优化四类问题。</p>
+<p>消融实验（tiny 编码器，用于机制验证）给出两条确定结论：检测门控把过纠正率从 0.0631 压到 0.005 量级，约为原来的十三分之一；硬掩码的效果弱于软掩码，说明保留原始信息的加权融合是必要设计。</p>
+
+<h2 id="section-5-3">5.3 失败构成诊断</h2>
+<p>对 SIGHAN15 test 全部 628 句逐句归因：</p>
+<table>
+<thead>
+<tr><th>情形</th><th>占比</th></tr>
+</thead>
+<tbody>
+<tr><td>整句全对</td><td>42.4%</td></tr>
+<tr><td>完全漏检（一个错字都没检出）</td><td>26.4%</td></tr>
+<tr><td>部分漏检</td><td>9.2%</td></tr>
+<tr><td>检出但改错</td><td>4.0%</td></tr>
+<tr><td>额外误改</td><td>3.3%</td></tr>
+</tbody>
+</table>
+<p>漏检合计 35.6%，是最大的失败来源；「多改」类错误合计仅 7.3%。这一分布说明瓶颈在「看不见错字」，而不在「改不准」——后续三条提升尝试正是围绕这一判断展开。</p>
+<p class="script-note"><strong>讲稿要点：</strong>四级指标里句级 0.553、检测 0.708、纠正 0.679、过纠正率千分之三。更值得说的是失败构成：整句全对 42%，漏检 36%，改错只有 4%。瓶颈在看不见错字。</p>
+
+<h1 id="section-6">六、三路提升尝试及其否证</h1>
+<p>正式版定稿后又系统尝试三条提升路径，全部未能超过 0.553。这部分是项目技术含量最高的内容，也是最容易在答辩中被追问的地方。</p>
+
+<h2 id="section-6-1">6.1 换编码器</h2>
+<table>
+<thead>
+<tr><th>编码器</th><th>预训练任务</th><th>轮次</th><th>句级 F1</th><th>检测 F1</th></tr>
+</thead>
+<tbody>
+<tr><td>BERT-base</td><td>MLM 掩码重建</td><td>10</td><td><strong>0.3548</strong></td><td><strong>0.4412</strong></td></tr>
+<tr><td>ELECTRA-base</td><td>替换检测（二分类）</td><td>10</td><td>0.1667</td><td>0.3194</td></tr>
+<tr><td>ChineseBERT</td><td>MLM 加音形融合</td><td>16</td><td>0.1552</td><td>0.3662</td></tr>
+</tbody>
+</table>
+<p>ChineseBERT 需要重写融合嵌入层以兼容 transformers 5.x 的接口，官方权重零缺失载入；其词表 23236 是原词表的严格超集，训练数据无需重建。过程中得到一条明确结论：纠正头必须与字嵌入解绑——绑定头训练 8 轮句级仅 0.092，改为独立输出头后 4 轮即达 0.127。</p>
+<p>ELECTRA 的选型理由是其预训练目标「逐 token 判断是否被 generator 替换」与检测任务在形式上同构，理论上应更贴合，但实测不到同轮次 BERT 的一半。</p>
+<p>综合三者可以得出：关键不是预训练任务形式像不像检测，而是预训练是否强制保留字符级身份信息。MLM 必须精确重建被掩码的那个字，字级表征因此得以保留；ELECTRA 只需输出真或假，字级细节被压缩。</p>
+
+<h2 id="section-6-2">6.2 解码参数联合搜索</h2>
+<p>把检测阈值与重排三参数放进同一网格（5×6×3×5 共 450 组），在 dev 上搜索并用 A/B 分折检验过拟合：</p>
+<table>
+<thead>
+<tr><th>配置</th><th>阈值</th><th>句级 F1</th><th>检测 F1</th><th>纠正 F1</th></tr>
+</thead>
+<tbody>
+<tr><td>正式版基线</td><td>0.80</td><td><strong>0.4286</strong></td><td>0.5778</td><td>0.5312</td></tr>
+<tr><td>网格综合分最优</td><td>0.75</td><td>0.4147</td><td><strong>0.6281</strong></td><td><strong>0.6005</strong></td></tr>
+</tbody>
+</table>
+<p>阈值降低 0.05，检测 F1 提升 0.05、纠正 F1 提升 0.07，但句级反而下降 0.014——450 组里没有任何配置超过基线。</p>
+<p>原因在句级指标的定义：一句中只要一个字被改错整句即判错，而漏检只是少改一个字。放宽阈值新抓出的位置恰恰是模型最没把握的，一处误改抵消多处正确修复。因此 0.80 这个看似保守的阈值不是调参不足，而是该指标下的合理选择。</p>
+
+<h2 id="section-6-3">6.3 四模型集成</h2>
+<p>从正式版出发，用三个不同随机种子各微调 2 轮，对检测概率与纠正 softmax 概率取平均，阈值重新校准为 0.75：</p>
+<table>
+<thead>
+<tr><th>系统</th><th>SIGHAN15</th><th>SIGHAN14</th><th>OOV</th><th>严格 OOV</th><th>检测 F1</th><th>纠正 F1</th></tr>
+</thead>
+<tbody>
+<tr><td>单模型</td><td><strong>0.5592</strong></td><td><strong>0.4224</strong></td><td>0.2930</td><td>0.1010</td><td>0.7082</td><td>0.6853</td></tr>
+<tr><td>四模型集成</td><td>0.5333</td><td>0.3938</td><td><strong>0.3166</strong></td><td><strong>0.1143</strong></td><td><strong>0.7277</strong></td><td><strong>0.7082</strong></td></tr>
+</tbody>
+</table>
+<p>token 级指标全面提升（检测加 0.020、纠正加 0.023），OOV 也有改善，但标准测试集句级下降 0.026。原因与前一条一致。</p>
+<p><strong>统一结论：句级 F1 与 token 级指标在「多改」方向上背离。</strong>在公开语料规模与 12 层 BERT 的容量下，本框架在 SIGHAN15 上的上限约为 0.55。</p>
+<p class="script-note"><strong>讲稿要点：</strong>定稿后试了三条路想再往上推：换编码器、调解码参数、做集成。三条都有可讲的发现，最反直觉的是第二条——放宽阈值能让检测和纠正的单点指标都涨，句级反而跌，因为句级要求整句全对。</p>
+
+<h1 id="section-7">七、不足与展望</h1>
+<p>不足集中在三处。其一，泛化能力有限，严格 OOV 上句级仅 0.101、纠正 F1 0.180，对未见错误基本失效。其二，漏检率偏高，36% 的错误位置完全没被检出，受限于检测头容量与语料规模。其三，框架上限已探明，换编码器、调解码、做集成三路均无法突破 0.553，继续提升需要更换任务范式而非调整超参。</p>
+<p>后续可行的方向有三条：检测端改为序列标注（BIO）加 CRF，用标签转移约束错误位置不孤立出现；改用生成式纠错模型（BART 或 T5 中文小模型），摆脱等长替换的限制；在纠错语料上做两阶段 MLM 预训练（PLOME 路线），或引入更大规模的真实标注语料。</p>
+
+<h1 id="section-8">八、预判问答</h1>
+<p><strong>问：为什么用 Soft-Masked BERT，不直接用 BERT 做 MLM 纠错？</strong></p>
+<p>直接用 MLM 需要先知道哪里错，而真实场景中错误位置未知。Soft-Masked BERT 把检测显式建模，软掩码让两个子网络端到端联合训练，还能通过检测概率控制改与不改，这正是本项目低过纠正率的来源。</p>
+<p><strong>问：软掩码和硬掩码差在哪？</strong></p>
+<p>硬掩码是判定出错就把该位置替换为 [MASK]，一旦判错不可逆；软掩码用概率加权，保留原始信息，检测不确定性高时模型仍可依赖原字。消融中硬掩码的效果弱于软掩码。</p>
+<p><strong>问：句级 0.553 与论文报告的 0.6 以上差在哪？</strong></p>
+<p>口径与数据规模都不同。本项目只使用公开的 SIGHAN 数据、合成集与 Wang271K，没有额外的大规模预训练语料，且严格按边界与完整标签判定。第六节的三路尝试说明了在本项目数据条件下的框架上限。</p>
+<p><strong>问：怎么发现数据泄漏的？</strong></p>
+<p>构建 OOV 集时对每个错误对溯源，把（错字、正字）组合与三个训练集比对，发现 71.4% 出现在 train_synth、32.6% 出现在 wang271k，于是重建了零重叠的严格 OOV 集。</p>
+<p><strong>问：为什么换更强的编码器反而更差？</strong></p>
+<p>并不存在「更强」，差别在预训练目标。拼写纠错依赖字符级身份信息，BERT 的 MLM 必须精确重建被掩码的字，这强制它保留字形与字音细节；ChineseBERT 的融合嵌入破坏了输入字向量与输出字之间的直接对应，ELECTRA 的判别任务只输出真或假、不需要精确表征是哪个字。</p>
+<p><strong>问：过纠正率 0.0028 是不是太保守、牺牲了召回？</strong></p>
+<p>曾经也这样认为，于是做了 450 组阈值网格搜索。结论是降阈值提召回在句级指标上是负收益，因为一处误改会让整句作废。这是指标定义下的合理权衡，不是调参不足。</p>
+<p><strong>问：拼音通道具体怎么用的？</strong></p>
+<p>每个字映射到 392 类拼音之一，经独立 embedding 得到向量，与字符嵌入拼接后由 fuse 层投影回隐维。它使检测 F1 从 0.606 升到 0.708，说明音近线索确实帮助定位错字。</p>
+<p><strong>问：项目的创新点是什么？</strong></p>
+<p>不是方法创新，而是三件事：把检测与纠正级联、软掩码、类别加权、音形融合放进同一套可开关的代码，用 E1~E5 逐项验证；建立了零重叠的严格 OOV 口径，暴露了原口径的泄漏问题；系统否证了三条常见提升路径，并给出统一解释——句级与 token 级指标在「多改」方向上背离。</p>
+<p class="script-note"><strong>讲稿要点：</strong>预判问答中最可能被问的是「指标为什么不更高」和「为什么换模型更差」。前者有完整的失败构成与上限论证，后者有同轮次的三编码器对比，都能给出数据支撑。</p>
+
+</section>
+</body>
+</html>
