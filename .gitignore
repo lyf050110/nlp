@@ -24,3 +24,8 @@ report/中文拼写纠错_报告_修订版.pdf
 
 # 本地备份
 *.bak
+
+# ppt-master 工作区（保留源与产物定义，忽略大文件）
+projects/*/backup/
+projects/*/images/*.png
+projects/*/exports/

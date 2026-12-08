@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <radialGradient id="bgGlow4" cx="12%" cy="8%" r="42%">
+      <stop offset="0%" stop-color="#1E4FA8" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#1E4FA8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="720" fill="url(#bgGlow4)"/>
+
+  <text x="64" y="72" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="400" fill="#1E4FA8">02 / 核心方法</text>
+  <text x="64" y="118" font-family="Microsoft YaHei, Arial, sans-serif" font-size="36" font-weight="700" fill="#1A2230">把「是否纠错」显式建模成一个可学习的概率</text>
+  <line x1="64" y1="140" x2="1216" y2="140" stroke="#D6DCE5" stroke-width="1"/>
+
+  <g id="step-1">
+    <rect x="64" y="176" width="352" height="240" rx="16" fill="#FFFFFF" fill-opacity="0.74" stroke="#D6DCE5" stroke-width="1"/>
+    <rect x="64" y="176" width="6" height="240" rx="3" fill="#1E4FA8"/>
+    <text x="96" y="230" font-family="Microsoft YaHei, Arial, sans-serif" font-size="40" font-weight="700" fill="#1E4FA8" fill-opacity="0.28">1</text>
+    <text x="96" y="266" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="700" fill="#1A2230">检测网络</text>
+    <text x="96" y="304" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="400" fill="#4A5568">
+      <tspan x="96" dy="0">BiGRU 加线性层、sigmoid 输出每个</tspan>
+      <tspan x="96" dy="26">位置的判错概率 pᵢ。错误位置占比不</tspan>
+      <tspan x="96" dy="26">足 5%，BCE 正样本权重默认 8。</tspan>
+    </text>
+    <text x="96" y="398" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="400" fill="#7B8794">输出：p₁ … pₙ（每字一个错误概率）</text>
+  </g>
+
+  <polygon points="424,290 440,282 440,298" fill="#4A7BB5"/>
+
+  <g id="step-2">
+    <rect x="448" y="176" width="352" height="240" rx="16" fill="#FFFFFF" fill-opacity="0.74" stroke="#D6DCE5" stroke-width="1"/>
+    <rect x="448" y="176" width="6" height="240" rx="3" fill="#1E4FA8"/>
+    <text x="480" y="230" font-family="Microsoft YaHei, Arial, sans-serif" font-size="40" font-weight="700" fill="#1E4FA8" fill-opacity="0.28">2</text>
+    <text x="480" y="266" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="700" fill="#1A2230">软掩码插值</text>
+    <rect x="480" y="288" width="288" height="46" rx="10" fill="#1E4FA8" fill-opacity="0.07"/>
+    <text x="496" y="317" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="400" fill="#1E4FA8">e′ᵢ = pᵢ·e[MASK] + (1−pᵢ)·eᵢ</text>
+    <text x="480" y="368" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="400" fill="#4A5568">
+      <tspan x="480" dy="0">既提示可疑位置，又保留原字信息；</tspan>
+      <tspan x="480" dy="26">不是判定即替换的硬掩码。</tspan>
+    </text>
+  </g>
+
+  <polygon points="808,290 824,282 824,298" fill="#4A7BB5"/>
+
+  <g id="step-3">
+    <rect x="832" y="176" width="384" height="240" rx="16" fill="#FFFFFF" fill-opacity="0.74" stroke="#D6DCE5" stroke-width="1"/>
+    <rect x="832" y="176" width="6" height="240" rx="3" fill="#1E4FA8"/>
+    <text x="864" y="230" font-family="Microsoft YaHei, Arial, sans-serif" font-size="40" font-weight="700" fill="#1E4FA8" fill-opacity="0.28">3</text>
+    <text x="864" y="266" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="700" fill="#1A2230">纠正与门控</text>
+    <rect x="864" y="288" width="288" height="46" rx="10" fill="#1E4FA8" fill-opacity="0.07"/>
+    <text x="880" y="317" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="400" fill="#1E4FA8">L = 0.5·L_detect + L_correct</text>
+    <text x="864" y="368" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="400" fill="#4A5568">
+      <tspan x="864" dy="0">两段网络端到端联合训练；推理时仅在</tspan>
+      <tspan x="864" dy="26">pᵢ 高于阈值处应用纠正。</tspan>
+    </text>
+  </g>
+
+  <g id="key-detail">
+    <rect x="64" y="446" width="1152" height="120" rx="16" fill="#1E4FA8" fill-opacity="0.055" stroke="#1E4FA8" stroke-opacity="0.18" stroke-width="1"/>
+    <use data-icon="tabler-outline/link" x="96" y="478" width="30" height="30" fill="#1E4FA8" stroke-width="2"/>
+    <text x="144" y="486" font-family="Microsoft YaHei, Arial, sans-serif" font-size="18" font-weight="700" fill="#1A2230">关键细节：输出分类层与输入 embedding 权重绑定</text>
+    <text x="144" y="520" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="400" fill="#4A5568">
+      <tspan x="144" dy="0">与 BERT 自带 MLM head 的做法一致。若不绑定，21128 维随机初始化的分类头在数千条语料上几乎无法收敛——</tspan>
+      <tspan x="144" dy="26">这是实测结论，不是设计偏好。</tspan>
+    </text>
+  </g>
+
+  <text x="64" y="688" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" font-weight="400" fill="#7B8794">电子科技大学成都学院 · NLP 项目答辩</text>
+  <text x="1216" y="688" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" font-weight="400" fill="#7B8794" text-anchor="end">04</text>
+</svg>

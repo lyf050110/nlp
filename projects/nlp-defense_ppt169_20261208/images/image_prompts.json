@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "cover_bg",
+      "filename": "cover_bg.png",
+      "purpose": "封面背景，左侧留出标题浮层空间",
+      "prompt": "Abstract translucent glass panels layered at varying depths in a bright airy space, suggesting character sequences and their context relationships. Frosted glass with soft blurred edges and subtle light refraction, cool corporate blue (#1E4FA8) with faint warm gold (#C8963E) glow accents on a clean white field. Composition weighted to the right side; large calm negative space on the left for title overlay. No text, no letters, no logos, no watermark. Minimal, professional, high-end corporate aesthetic, wide landscape.",
+      "aspect_ratio": "16:9",
+      "provider": "host-native",
+      "status": "Generated",
+      "file": "images/cover_bg.png",
+      "pixel_width": 1536,
+      "pixel_height": 1024,
+      "ratio": 1.5
+    }
+  ]
+}

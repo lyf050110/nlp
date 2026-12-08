@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <radialGradient id="bgGlow10" cx="94%" cy="92%" r="44%">
+      <stop offset="0%" stop-color="#1E4FA8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#1E4FA8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="720" fill="url(#bgGlow10)"/>
+
+  <text x="64" y="72" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="400" fill="#1E4FA8">04 / 实验结果</text>
+  <text x="64" y="118" font-family="Microsoft YaHei, Arial, sans-serif" font-size="36" font-weight="700" fill="#1A2230">换编码器、调解码、做集成，三条路都没突破 0.55</text>
+  <line x1="64" y1="140" x2="1216" y2="140" stroke="#D6DCE5" stroke-width="1"/>
+
+  <g id="route-1">
+    <rect x="64" y="168" width="368" height="366" rx="16" fill="#FFFFFF" fill-opacity="0.74" stroke="#D6DCE5" stroke-width="1"/>
+    <text x="92" y="212" font-family="Microsoft YaHei, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E4FA8">路线 01</text>
+    <text x="92" y="250" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="700" fill="#1A2230">换编码器</text>
+    <text x="92" y="288" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="400" fill="#4A5568">
+      <tspan x="92" dy="0">ChineseBERT 与 ELECTRA 的预训练目标</tspan>
+      <tspan x="92" dy="26">都「看起来更贴合」检测任务，实测却都</tspan>
+      <tspan x="92" dy="26">不如同条件 BERT。</tspan>
+    </text>
+    <rect x="92" y="366" width="312" height="96" rx="10" fill="#F4F6F9"/>
+    <text x="108" y="392" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="400" fill="#7B8794">同轮次句级 F1</text>
+    <text x="108" y="418" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="700" fill="#1A2230">BERT　0.3548</text>
+    <text x="108" y="440" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="400" fill="#4A5568">ELECTRA　0.1667　　ChineseBERT　0.1552</text>
+    <text x="92" y="494" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" font-weight="400" fill="#4A5568">
+      <tspan x="92" dy="0">关键在于预训练是否保留字符级身份信息，</tspan>
+      <tspan x="92" dy="24">而不是任务形式是否相似。</tspan>
+    </text>
+  </g>
+
+  <g id="route-2">
+    <rect x="456" y="168" width="368" height="366" rx="16" fill="#FFFFFF" fill-opacity="0.74" stroke="#D6DCE5" stroke-width="1"/>
+    <text x="484" y="212" font-family="Microsoft YaHei, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E4FA8">路线 02</text>
+    <text x="484" y="250" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="700" fill="#1A2230">解码参数搜索</text>
+    <text x="484" y="288" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="400" fill="#4A5568">
+      <tspan x="484" dy="0">阈值与重排三参数做 450 组网格搜索，</tspan>
+      <tspan x="484" dy="26">并用 A/B 分折检查过拟合。</tspan>
+    </text>
+    <rect x="484" y="366" width="312" height="96" rx="10" fill="#F4F6F9"/>
+    <text x="500" y="392" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="400" fill="#7B8794">阈值 0.80 → 0.75</text>
+    <text x="500" y="418" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="400" fill="#2E7D32">检测 F1　0.578 → 0.628　↑</text>
+    <text x="500" y="440" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="400" fill="#C62828">句级 F1　0.429 → 0.415　↓</text>
+    <text x="484" y="494" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" font-weight="400" fill="#4A5568">
+      <tspan x="484" dy="0">放宽阈值抓出的正是模型最没把握的位置，</tspan>
+      <tspan x="484" dy="24">450 组里没有一组超过基线。</tspan>
+    </text>
+  </g>
+
+  <g id="route-3">
+    <rect x="848" y="168" width="368" height="366" rx="16" fill="#FFFFFF" fill-opacity="0.74" stroke="#D6DCE5" stroke-width="1"/>
+    <text x="876" y="212" font-family="Microsoft YaHei, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E4FA8">路线 03</text>
+    <text x="876" y="250" font-family="Microsoft YaHei, Arial, sans-serif" font-size="22" font-weight="700" fill="#1A2230">多模型集成</text>
+    <text x="876" y="288" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="400" fill="#4A5568">
+      <tspan x="876" dy="0">三个随机种子各微调 2 轮，检测概率与</tspan>
+      <tspan x="876" dy="26">纠正 softmax 取平均，阈值重新校准。</tspan>
+    </text>
+    <rect x="876" y="366" width="312" height="96" rx="10" fill="#F4F6F9"/>
+    <text x="892" y="392" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="400" fill="#7B8794">四模型集成</text>
+    <text x="892" y="418" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="400" fill="#2E7D32">检测 F1　0.708 → 0.728　↑</text>
+    <text x="892" y="440" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="400" fill="#C62828">句级 F1　0.559 → 0.533　↓</text>
+    <text x="876" y="494" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" font-weight="400" fill="#4A5568">
+      <tspan x="876" dy="0">集成增益本质是「更愿意改」，与句级指标</tspan>
+      <tspan x="876" dy="24">偏好的方向相反。</tspan>
+    </text>
+  </g>
+
+  <g id="failure-conclusion">
+    <rect x="64" y="556" width="1152" height="76" rx="14" fill="#C8963E" fill-opacity="0.08" stroke="#C8963E" stroke-opacity="0.32" stroke-width="1"/>
+    <use data-icon="tabler-outline/alert-triangle" x="92" y="580" width="28" height="28" fill="#8A6420" stroke-width="2"/>
+    <text x="136" y="586" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="700" fill="#8A6420">失败构成：漏检 35.6%（最大来源），多改仅 7.3%</text>
+    <text x="136" y="612" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" font-weight="400" fill="#4A5568">句级口径下「多改」的边际收益为负——0.80 的保守阈值不是调参不足，而是合理选择。</text>
+  </g>
+
+  <text x="64" y="688" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" font-weight="400" fill="#7B8794">电子科技大学成都学院 · NLP 项目答辩</text>
+  <text x="1216" y="688" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" font-weight="400" fill="#7B8794" text-anchor="end">10</text>
+</svg>

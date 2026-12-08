@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <radialGradient id="bgGlow8" cx="50%" cy="0%" r="58%">
+      <stop offset="0%" stop-color="#1E4FA8" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#1E4FA8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="720" fill="url(#bgGlow8)"/>
+
+  <text x="64" y="72" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="400" fill="#1E4FA8">04 / 实验结果</text>
+  <text x="64" y="118" font-family="Microsoft YaHei, Arial, sans-serif" font-size="36" font-weight="700" fill="#1A2230">SIGHAN15 句级 F1 达 0.553，过纠正率压到千分之三</text>
+  <line x1="64" y1="140" x2="1216" y2="140" stroke="#D6DCE5" stroke-width="1"/>
+
+  <g id="kpi-1">
+    <rect x="64" y="180" width="270" height="196" rx="16" fill="#FFFFFF" fill-opacity="0.78" stroke="#C8963E" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="92" y="222" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" font-weight="400" fill="#7B8794">句级 F1 · SIGHAN15</text>
+    <text x="92" y="292" font-family="Microsoft YaHei, Arial, sans-serif" font-size="54" font-weight="700" fill="#C8963E">0.553</text>
+    <rect x="92" y="312" width="112" height="28" rx="14" fill="#C8963E" fill-opacity="0.12"/>
+    <text x="148" y="332" font-family="Microsoft YaHei, Arial, sans-serif" font-size="14" font-weight="700" fill="#8A6420" text-anchor="middle">+0.201</text>
+    <text x="92" y="360" font-family="Microsoft YaHei, Arial, sans-serif" font-size="13" font-weight="400" fill="#7B8794">较续训版</text>
+  </g>
+
+  <g id="kpi-2">
+    <rect x="358" y="180" width="270" height="196" rx="16" fill="#FFFFFF" fill-opacity="0.78" stroke="#D6DCE5" stroke-width="1"/>
+    <text x="386" y="222" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" font-weight="400" fill="#7B8794">检测 F1</text>
+    <text x="386" y="292" font-family="Microsoft YaHei, Arial, sans-serif" font-size="54" font-weight="700" fill="#1E4FA8">0.708</text>
+    <text x="386" y="342" font-family="Microsoft YaHei, Arial, sans-serif" font-size="13" font-weight="400" fill="#7B8794">判断哪些位置出错</text>
+  </g>
+
+  <g id="kpi-3">
+    <rect x="652" y="180" width="270" height="196" rx="16" fill="#FFFFFF" fill-opacity="0.78" stroke="#D6DCE5" stroke-width="1"/>
+    <text x="680" y="222" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" font-weight="400" fill="#7B8794">纠正 F1</text>
+    <text x="680" y="292" font-family="Microsoft YaHei, Arial, sans-serif" font-size="54" font-weight="700" fill="#1E4FA8">0.679</text>
+    <text x="680" y="342" font-family="Microsoft YaHei, Arial, sans-serif" font-size="13" font-weight="400" fill="#7B8794">改对成什么字</text>
+  </g>
+
+  <g id="kpi-4">
+    <rect x="946" y="180" width="270" height="196" rx="16" fill="#FFFFFF" fill-opacity="0.78" stroke="#D6DCE5" stroke-width="1"/>
+    <text x="974" y="222" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" font-weight="400" fill="#7B8794">过纠正率</text>
+    <text x="974" y="292" font-family="Microsoft YaHei, Arial, sans-serif" font-size="54" font-weight="700" fill="#1E4FA8">0.0028</text>
+    <text x="974" y="342" font-family="Microsoft YaHei, Arial, sans-serif" font-size="13" font-weight="400" fill="#7B8794">干净句被误改的比例</text>
+  </g>
+
+  <g id="result-notes">
+    <rect x="64" y="400" width="1152" height="132" rx="14" fill="#FFFFFF" fill-opacity="0.72" stroke="#D6DCE5" stroke-width="1"/>
+    <text x="92" y="436" font-family="Microsoft YaHei, Arial, sans-serif" font-size="18" font-weight="700" fill="#1A2230">为什么是这种形态</text>
+    <text x="92" y="472" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="400" fill="#4A5568">
+      <tspan x="92" dy="0">检测阈值 0.80；纠正 P 0.88、R 0.56——精确率显著高于召回率，模型整体偏保守。</tspan>
+      <tspan x="92" dy="26">这不是调参不足，而是句级指标下的合理选择：一处误改会让整句判错。</tspan>
+    </text>
+  </g>
+
+  <g id="examples">
+    <rect x="64" y="552" width="1152" height="80" rx="14" fill="#1E4FA8" fill-opacity="0.055" stroke="#1E4FA8" stroke-opacity="0.16" stroke-width="1"/>
+    <text x="92" y="584" font-family="Microsoft YaHei, Arial, sans-serif" font-size="15" font-weight="700" fill="#1E4FA8">典型用例</text>
+    <text x="92" y="612" font-family="Microsoft YaHei, Arial, sans-serif" font-size="16" font-weight="400" fill="#4A5568">「时侯 → 时候」「朋唷 → 朋友」正确纠正；「中国的首都是北京」等干净句保持不变。</text>
+  </g>
+
+  <text x="64" y="688" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" font-weight="400" fill="#7B8794">电子科技大学成都学院 · NLP 项目答辩</text>
+  <text x="1216" y="688" font-family="Microsoft YaHei, Arial, sans-serif" font-size="12" font-weight="400" fill="#7B8794" text-anchor="end">08</text>
+</svg>
