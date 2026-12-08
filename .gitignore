@@ -21,3 +21,6 @@ data/raw/wang271k.sgml
 data/processed/wang271k.jsonl
 # 报告 PDF 是旧版导出，docx 才是最新口径（已同步到 main_v4_py_v3 + 重排）；以 docx 为准
 report/中文拼写纠错_报告_修订版.pdf
+
+# 本地备份
+*.bak
